@@ -1,0 +1,547 @@
+body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    overflow-x: hidden;
+}
+
+/* Starlink-style Architectural Grid for Dark Hero */
+.fiber-grid {
+    background-size: 48px 48px;
+    background-image: 
+        linear-gradient(to right, rgba(0, 168, 232, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 168, 232, 0.08) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+}
+
+/* Highlighted Popular Card on Light Theme */
+.popular-light-card {
+    position: relative;
+    background: #FFFFFF;
+    box-shadow: 0 24px 48px -12px rgba(15, 61, 145, 0.14);
+}
+.popular-light-card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 1.6rem;
+    padding: 2px;
+    background: linear-gradient(135deg, #00A8E8, #0F3D91, #FF5722);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #F8FAFC;
+}
+::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #0F3D91;
+}
+
+:root {
+    --navbar-height: 80px;
+}
+
+#main-header {
+    height: var(--navbar-height);
+    margin-top: 20px;
+}
+#main-header img {
+    height: clamp(36px, calc(var(--navbar-height) * 0.65), 64px);
+    width: auto;
+}
+
+#desktop-nav {
+    font-size: clamp(14px, calc(var(--navbar-height) * 0.20), 18px);
+}
+
+/* FAMILY BACKGROUND */
+#home {
+    position: relative;
+    isolation: isolate;
+    background-color: #07172f;
+}
+
+.hero-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-image: url("../assets/family-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.85;
+}
+
+/* BLUE VIGNETTE */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(5, 25, 55, 0.10) 0%,
+            rgba(5, 25, 55, 0.35) 55%,
+            rgba(3, 15, 38, 0.90) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(3, 15, 38, 0.65) 0%,
+            rgba(3, 15, 38, 0.10) 35%,
+            rgba(3, 15, 38, 0.45) 100%
+        );
+    pointer-events: none;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .hero-background {
+        background-position: 60% center;
+        opacity: 0.55;
+    }
+
+    .hero-overlay {
+        background:
+            radial-gradient(
+                ellipse at center,
+                rgba(5, 25, 55, 0.30) 0%,
+                rgba(3, 15, 38, 0.88) 100%
+            );
+    }
+}
+
+/* ==========================================
+   LIFESTYLE FEATURE SECTION
+========================================== */
+
+.lifestyle-section {
+    overflow: hidden;
+}
+
+.lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+.lifestyle-card {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background: #e2e8f0;
+    isolation: isolate;
+}
+
+.lifestyle-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.lifestyle-card:hover img {
+    transform: scale(1.07);
+}
+
+.lifestyle-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        to top,
+        rgba(0, 168, 232, 0.95) 0%,
+        rgba(0, 168, 232, 0.55) 18%,
+        rgba(0, 0, 0, 0) 65%
+    );
+    transition: opacity 0.3s ease;
+}
+
+.lifestyle-card:hover::after {
+    opacity: 0.85;
+}
+
+.lifestyle-card-label {
+    position: absolute;
+    z-index: 2;
+    right: 10px;
+    bottom: 12px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    color: transparent;
+    -webkit-text-stroke: 1px #ffffff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    pointer-events: none;
+    transition: transform 0.4s ease;
+}
+
+.lifestyle-card:hover .lifestyle-card-label {
+    transform: rotate(180deg) translateY(5px);
+}
+
+@media (max-width: 768px) {
+    .lifestyle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 520px;
+        gap: 12px;
+    }
+
+    .lifestyle-card-label {
+        font-size: clamp(34px, 8vw, 48px);
+    }
+}
+
+@media (max-width: 420px) {
+    .lifestyle-grid {
+        gap: 10px;
+    }
+
+    .lifestyle-card-label {
+        right: 7px;
+        bottom: 10px;
+        font-size: 32px;
+    }
+}
+/* =========================================
+   CORPORATE PAGE - ORANGE PACKAGE CARDS
+========================================= */
+
+.corporate-package-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #ff8800 !important;
+    background: linear-gradient(
+        145deg,
+        #ff8800 48%,
+        #ff0000 100%
+    ) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    box-shadow: 0 12px 30px rgba(233, 91, 22, 0.14);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.corporate-package-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 90% 5%,
+            rgba(255, 255, 255, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.12),
+            transparent 55%
+        );
+}
+
+.corporate-package-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 22px 42px rgba(233, 91, 22, 0.25);
+}
+
+.corporate-package-card h3,
+.corporate-package-card p,
+.corporate-package-card li,
+.corporate-package-card span,
+.corporate-package-card .package-speed,
+.corporate-package-card .package-price {
+    color: #ffffff !important;
+}
+
+.corporate-package-card .package-label {
+    color: #9a3b0b !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.corporate-package-card .package-divider {
+    background: rgba(255, 255, 255, 0.35) !important;
+}
+
+.corporate-package-card li i {
+    color: #ffffff !important;
+}
+
+.corporate-package-card .package-button {
+    color: #d94f13 !important;
+    background: #ffffff !important;
+    border: 1px solid #ffffff !important;
+    transition: all 0.25s ease;
+}
+
+.corporate-package-card .package-button:hover {
+    color: #ffffff !important;
+    background: #142d52 !important;
+    border-color: #142d52 !important;
+}
+
+/* RCBiZ With PIP Badge */
+.corporate-package-card .pip-label {
+    color: #ffffff !important;
+    background: #142d52 !important;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* =========================================
+   ENTERPRISE IMAGE BANNER
+========================================= */
+
+.enterprise-visual {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.enterprise-visual-card {
+    position: relative;
+    min-height: 240px;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #102747;
+    isolation: isolate;
+}
+
+.enterprise-visual-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.enterprise-visual-card:hover img {
+    transform: scale(1.06);
+}
+
+.enterprise-visual-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(5, 18, 39, 0.9) 0%,
+        rgba(5, 18, 39, 0.12) 75%
+    );
+}
+
+.enterprise-visual-caption {
+    position: absolute;
+    z-index: 1;
+    left: 24px;
+    right: 24px;
+    bottom: 22px;
+    color: #ffffff;
+}
+
+.enterprise-visual-caption span {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #8ee8ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.enterprise-visual-caption h3 {
+    font-size: clamp(18px, 2vw, 25px);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* =========================================
+   BUSINESS CONNECTIVITY IMAGE CARDS
+========================================= */
+
+.connectivity-image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.connectivity-image-card {
+    position: relative;
+    min-height: 220px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    background: #102747;
+    isolation: isolate;
+}
+
+.connectivity-image-card:nth-child(even) {
+    margin-top: 28px;
+}
+
+.connectivity-image-card img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s ease;
+}
+
+.connectivity-image-card:hover img {
+    transform: scale(1.08);
+}
+
+.connectivity-image-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        0deg,
+        rgba(4, 16, 35, 0.94) 0%,
+        rgba(4, 16, 35, 0.12) 100%
+    );
+}
+
+.connectivity-image-content {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+}
+
+.connectivity-image-content h3 {
+    color: #ffffff;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.connectivity-image-content p {
+    margin-top: 5px;
+    color: #dbeafe;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+    .enterprise-visual {
+        grid-template-columns: 1fr;
+    }
+
+    .enterprise-visual-card {
+        min-height: 210px;
+    }
+
+    .connectivity-image-card {
+        min-height: 190px;
+    }
+
+    .connectivity-image-card:nth-child(even) {
+        margin-top: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    .connectivity-image-grid {
+        gap: 10px;
+    }
+
+    .connectivity-image-card {
+        min-height: 165px;
+        border-radius: 18px;
+    }
+
+    .connectivity-image-content {
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+    }
+
+    .connectivity-image-content h3 {
+        font-size: 15px;
+    }
+
+    .connectivity-image-content p {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   ROYAL CONNECT - UPDATED BRAND PALETTE
+   Layout preserved; color system refreshed.
+========================================== */
+:root {
+    --rc-light-blue: #DAF0F6;
+    --rc-yellow: #F9F07B;
+    --rc-mid-blue: #416DB5;
+    --rc-blue: #3A4EA2;
+    --rc-electric-blue: #303D92;
+    --rc-deep-blue: #2B3275;
+    --rc-orange: #F89933;
+    --rc-happy-orange: #F47B20;
+    --rc-orange-red: #F15825;
+    --rc-red: #CF2428;
+}
+
+html {
+    background: #ffffff;
+}
+
+body {
+    background-color: #ffffff;
+}
+
+.apply-modal-panel {
+    color-scheme: light;
+}
+
+.apply-modal-panel input,
+.apply-modal-panel select,
+.apply-modal-panel textarea {
+    background-color: #ffffff;
+    color: #24304f;
+}
+
+#header-apply-btn {
+    background-color: var(--rc-happy-orange);
+    color: #ffffff;
+}
+
+#header-apply-btn:hover {
+    background-color: var(--rc-orange-red);
+}
+
+.plan-region-tab.is-active {
+    background: linear-gradient(135deg, var(--rc-electric-blue), var(--rc-mid-blue));
+}
