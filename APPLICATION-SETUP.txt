@@ -1,0 +1,37 @@
+ROYAL CONNECT CENTRALIZED APPLICATION — IMPLEMENTATION NOTES
+
+WHAT CHANGED
+- Added application.html as the single centralized subscriber application page.
+- Added dependent dropdowns: Region -> Account Type -> Subscription Type -> Available Package.
+- Residential and Corporate selections show different subscription categories.
+- Regional Residential Fibermaxx/Hybrid package lists follow the current package data in js/script.js and the regional package content in the supplied website.
+- Cable Only packages follow cable-only.html.
+- Corporate business and enterprise packages follow corporate.html. The supplied corporate page does not publish separate package matrices per region, so those published corporate options are currently displayed for each selected region. Confirm operational availability with the relevant regional teams before launch.
+- Existing application buttons that call openApplyModal() now route to application.html.
+- Regional application links now point to the centralized form.
+- apply-luzon.html, apply-visayas.html and apply-mindanao.html are retained as compatibility redirects so old bookmarks do not break.
+- Existing non-application pages and visual assets are retained.
+
+FORM FIELDS
+The form includes the public JotForm fields: application date; first/last name; street address and line 2; city; province; postal code; resident type; email; phone numbers 1 and 2; Proof of Billing; Valid ID; existing internet provider; existing plan description; requested package; lead source; sales agent; contact person; Statement of Account delivery preference; privacy notice and consent.
+Corporate applicants also get company name, business type, authorized representative, designation and business address.
+
+IMPORTANT BACKEND SETUP — REQUIRED BEFORE ACCEPTING REAL APPLICATIONS
+This supplied website is a static HTML/JavaScript project. A working submission endpoint and database are required; the form must not be treated as live until the PHP backend is configured.
+
+1. Host the website on a PHP-enabled server with PHP 8.1+ and MySQL/MariaDB.
+2. Create a database and run api/schema.sql.
+3. Copy api/config.example.php to api/config.php and enter the database credentials. Keep config.php private; do not upload it to a public repository.
+4. Ensure PHP extensions PDO MySQL, fileinfo and JSON are enabled.
+5. Ensure api/private_uploads is writable by PHP. The included .htaccess blocks direct web access on Apache. For Nginx or other servers, configure an equivalent deny rule or move private_uploads outside the public web root.
+6. Confirm PHP upload_max_filesize and post_max_size are each at least 6M (a little more than the 5 MB per-file limit).
+7. Test using non-real sample information and sample documents before launch.
+
+SECURITY / OPERATIONS NOTES
+- Uploads accept PDF, JPG and PNG up to 5 MB each; server-side MIME validation is applied.
+- Files are stored under api/private_uploads using random names and blocked from direct access on Apache.
+- Database submissions are stored in subscriber_applications.applicant_data as JSON, with document filenames and a unique reference code.
+- No email notification or staff/admin dashboard has been connected in this delivery. Add an authenticated staff workflow and notification routing before production use.
+- Do not send real subscriber IDs or proof-of-billing documents through an unconfigured or test deployment.
+- Review the privacy notice with the company's Privacy Officer / authorized legal reviewer before publishing. The original JotForm disclaimer is retained as the basis, but it should be checked against the current Royal Connect controller details, purposes, retention, recipients, and contact channel.
+- The currently published website does not provide a region-by-region Corporate package matrix. The form uses the Corporate packages published on corporate.html for the selected region pending confirmation by the business owners.

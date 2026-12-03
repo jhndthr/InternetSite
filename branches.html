@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branches & Service Hubs | Royal Connect — Konektodo Tayo!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+<style>
+        .region-tab {
+            display:flex; align-items:center; gap:12px; width:100%; padding:16px 18px;
+            border:1px solid #e2e8f0; border-radius:18px; background:#fff; color:#334155;
+            text-align:left; transition:all .2s ease; box-shadow:0 2px 8px rgba(15,23,42,.03);
+        }
+        .region-tab:hover { border-color:#8bdcf4; transform:translateY(-2px); box-shadow:0 10px 25px rgba(15,61,145,.08); }
+        .region-tab.is-active { color:#fff; border-color:#0f3d91; background:linear-gradient(120deg,#0f3d91,#087dbb); box-shadow:0 12px 28px rgba(15,61,145,.2); }
+        .region-tab strong { display:block; font-size:14px; font-weight:800; }
+        .region-tab small { display:block; margin-top:2px; font-size:11px; opacity:.68; }
+        .region-tab-icon { display:flex; align-items:center; justify-content:center; width:42px; height:42px; flex:none; border-radius:13px; background:#eff6ff; color:#0f3d91; }
+        .region-tab.is-active .region-tab-icon { background:rgba(255,255,255,.15); color:#fff; }
+        .area-filter { border:1px solid #e2e8f0; background:#fff; color:#64748b; border-radius:999px; padding:8px 14px; font-size:12px; font-weight:700; transition:.2s; }
+        .area-filter:hover,.area-filter.is-selected { border-color:#0f3d91; background:#0f3d91; color:#fff; }
+        .branch-card { display:flex; flex-direction:column; min-height:100%; padding:22px; border:1px solid #e2e8f0; border-radius:22px; background:#fff; box-shadow:0 4px 16px rgba(15,23,42,.035); transition:transform .2s,border-color .2s,box-shadow .2s; }
+        .branch-card:hover { transform:translateY(-4px); border-color:#9bdff3; box-shadow:0 16px 35px rgba(15,61,145,.09); }
+        .branch-card .branch-address { overflow-wrap:anywhere; }
+        .branch-map-link { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 14px; border-radius:12px; background:#0f3d91; color:#fff; font-size:12px; font-weight:800; transition:.2s; }
+        .branch-map-link:hover { background:#00a8e8; }
+        @media (prefers-reduced-motion: reduce) { .region-tab,.branch-card,.area-filter { transition:none; } }
+    </style>
+
+</head>
+
+<body class="antialiased selection:bg-electricCyan selection:text-white">
+
+    <!-- FULL BACKGROUND: TRANSPARENT NAVBAR + HERO -->
+    <div class="relative w-full overflow-hidden bg-obsidian">
+
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img
+                src="assets/channel-line-up.jpg"
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover object-center"
+            >
+            <div class="absolute inset-0 bg-gradient-to-b from-[#07152f]/80 via-[#092653]/85 to-[#07152f]/95"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(0,168,232,0.22),transparent_60%)]"></div>
+        </div>
+
+        <!-- HEADER -->
+        <header id="main-header" class="relative top-0 left-0 w-full z-40 !bg-transparent backdrop-blur-none border-b-0 text-white transition-all duration-300">
+
+            <div class="w-full max-w-none mx-auto px-8 sm:px-12 lg:px-16 xl:px-20 h-20 grid grid-cols-[1fr_auto_1fr] items-center">
+
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center shrink-0 justify-self-start">
+                    <img src="assets/Royal Connect logo-03 white.png" alt="Royal Connect" class="h-10 w-auto max-w-[190px] object-contain">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav id="desktop-nav" class="hidden md:flex items-center justify-center gap-8 lg:gap-10 text-sm font-semibold text-slate-300 transition-colors whitespace-nowrap">
+
+                    <a href="index.html" class="shrink-0 hover:text-electricCyan transition-colors">Home</a>
+
+                    
+
+                    <!-- Services -->
+                    <div class="relative group shrink-0">
+                        <button type="button" class="flex items-center gap-1 whitespace-nowrap hover:text-electricCyan transition-colors">
+                            Services
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </button>
+
+                        <div class="absolute left-0 top-full pt-4 w-60 hidden group-hover:block group-focus-within:block z-50">
+                            <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-2">
+                                <a href="internet-free-tv.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Internet Free TV Access</a>
+                                <a href="channel-lineup.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Channel Line-up</a>
+                                <a href="cable-only.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Cable Only</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="corporate.html" class="shrink-0 hover:text-electricCyan transition-colors">Corporate</a>
+                    <a href="promos.html" class="shrink-0 hover:text-electricCyan transition-colors">Promos</a>
+
+                    <!-- More -->
+                    <div class="relative group shrink-0">
+                        <button type="button" class="flex items-center gap-1 whitespace-nowrap text-electricCyan transition-colors">
+                            More
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </button>
+
+                        <div class="absolute right-0 top-full pt-4 w-60 hidden group-hover:block group-focus-within:block z-50">
+                            <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-2 max-h-[70vh] overflow-y-auto">
+                                <a href="support.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Support</a>
+                                <a href="faqs.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">FAQs</a>
+                                <a href="blog.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Blog</a>
+                                <a href="troubleshooting.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Troubleshooting</a>
+                                <a href="tips-and-tricks.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Tips & Tricks</a>
+                                <a href="branches.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Branches</a>
+                                <a href="testimonials.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Testimonials</a>
+                                <a href="about-us.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">About Us</a>
+                                <a href="iso-certified.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">ISO Certified</a>
+                                <a href="privacy-policy.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Privacy Policy</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="flex items-center justify-end gap-2 shrink-0 justify-self-end">
+
+                    <a id="header-support-btn" href="support.html"
+                        class="hidden 2xl:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-white/15 hover:bg-white/10 transition whitespace-nowrap">
+                        <i data-lucide="headset" class="w-4 h-4 text-electricCyan"></i>
+                        Support
+                    </a>
+
+                    <!-- Apply Now Button -->
+                <button type="button" id="header-apply-btn" onclick="openApplyModal('Internet Application')"
+                    class="inline-flex items-center gap-1.5 bg-[#F47B20] hover:bg-[#F15825] text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap">
+                    <span>Apply Now</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+
+                <button onclick="openSignupModal()" id="header-cta-btn"
+                        class="inline-flex items-center gap-1.5 bg-white text-obsidian hover:bg-electricCyan hover:text-white font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap">
+                        <span>Sign Up</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false"
+                        class="xl:hidden p-2 rounded-xl bg-white/10 border border-white/15 text-current">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden xl:hidden bg-white text-slate-900 border-b border-slate-200 px-4 pt-3 pb-5 shadow-xl max-h-[75vh] overflow-y-auto">
+
+                <div class="space-y-1">
+
+                    <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">Home</a>
+
+                    
+
+                    <details class="group rounded-xl">
+                        <summary class="flex items-center justify-between cursor-pointer px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">
+                            Services <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </summary>
+
+                        <div class="pl-4 pb-2">
+                            <a href="internet-free-tv.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Internet Free TV Access</a>
+                            <a href="channel-lineup.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Channel Line-up</a>
+                            <a href="cable-only.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Cable Only</a>
+                        </div>
+                    </details>
+
+                    <a href="corporate.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">Corporate</a>
+                    <a href="promos.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">Promos</a>
+
+                    <details class="group rounded-xl">
+                        <summary class="flex items-center justify-between cursor-pointer px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">
+                            More <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </summary>
+
+                        <div class="pl-4 pb-2">
+                            <a href="support.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Support</a>
+                            <a href="faqs.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">FAQs</a>
+                            <a href="blog.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Blog</a>
+                            <a href="troubleshooting.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Troubleshooting</a>
+                            <a href="tips-and-tricks.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Tips & Tricks</a>
+                            <a href="branches.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Branches</a>
+                            <a href="testimonials.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Testimonials</a>
+                            <a href="about-us.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">About Us</a>
+                            <a href="iso-certified.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">ISO Certified</a>
+                            <a href="privacy-policy.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Privacy Policy</a>
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+        </header>
+
+        <!-- INNER PAGE HERO -->
+        <section class="relative z-10 w-full min-h-[420px] flex items-center justify-center text-center text-white">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-electricCyan bg-white/10 border border-white/15 px-3.5 py-1.5 rounded-full">
+                    Visit Us in Person
+                </span>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white max-w-4xl mx-auto mt-5 leading-[1.1]">
+                    Royal Connect
+                    <span class="bg-gradient-to-r from-white via-happyYellow to-happyOrange bg-clip-text text-transparent">
+                        Branches & Payment Hubs.
+                    </span>
+                </h1>
+
+                <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    Drop by our customer care offices across Laguna for walk-in applications, bill payments, and equipment assistance.
+                </p>
+
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- MAIN CONTENT: MODERN BRANCH DIRECTORY -->
+    <main class="bg-[#f5f8fc]">
+
+        <section class="relative overflow-hidden bg-white py-14 sm:py-20">
+            <div class="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-electricCyan/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-20 w-80 h-80 rounded-full bg-royalBlue/10 blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-royalBlue">
+                        <i data-lucide="map-pinned" class="w-4 h-4"></i>
+                        Find a Royal Connect branch
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-slate-950 mt-5">
+                        We're closer
+                        <span class="bg-gradient-to-r from-royalBlue to-electricCyan bg-clip-text text-transparent">than you think.</span>
+                    </h2>
+                    <p class="mt-4 text-sm sm:text-base text-slate-500 leading-relaxed">
+                        Visit a Royal Connect service hub for customer assistance. Choose a region to explore our branch locations, addresses, and operating hours.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto mt-10">
+                    <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+                        <p class="text-3xl font-display font-extrabold text-slate-950">16</p>
+                        <p class="mt-1 text-xs font-semibold text-slate-500">Luzon branches</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+                        <p class="text-3xl font-display font-extrabold text-slate-950">Coming Soon</p>
+                        <p class="mt-1 text-xs font-semibold text-slate-500">Visayas service hubs</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
+                        <p class="text-3xl font-display font-extrabold text-slate-950">6</p>
+                        <p class="mt-1 text-xs font-semibold text-slate-500">Mindanao branches</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- REGION SELECTOR -->
+                <div class="flex flex-col items-center text-center">
+                    <p class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-slate-400">Explore by region</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl mt-4" role="tablist" aria-label="Select branch region">
+                        <button type="button" class="region-tab is-active" data-region="luzon" role="tab" aria-selected="true">
+                            <span class="region-tab-icon"><i data-lucide="land-plot" class="w-5 h-5"></i></span>
+                            <span><strong>Luzon</strong><small>16 branches</small></span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-auto"></i>
+                        </button>
+                        <button type="button" class="region-tab" data-region="visayas" role="tab" aria-selected="false">
+                            <span class="region-tab-icon"><i data-lucide="waves" class="w-5 h-5"></i></span>
+                            <span><strong>Visayas</strong><small>Coming soon</small></span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-auto"></i>
+                        </button>
+                        <button type="button" class="region-tab" data-region="mindanao" role="tab" aria-selected="false">
+                            <span class="region-tab-icon"><i data-lucide="mountain" class="w-5 h-5"></i></span>
+                            <span><strong>Mindanao</strong><small>6 branches</small></span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 ml-auto"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- REGION CONTENT -->
+                <div class="mt-10">
+                    <div id="region-heading" class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-6">
+                        <div>
+                            <p id="region-eyebrow" class="text-xs font-extrabold uppercase tracking-[0.18em] text-electricCyan">Royal Connect • Luzon</p>
+                            <h3 id="region-title" class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 mt-2">Branches across Luzon</h3>
+                            <p id="region-description" class="text-sm text-slate-500 mt-2">Find a nearby service hub in Laguna, Cavite, or Rizal.</p>
+                        </div>
+                        <div id="branch-search-wrap" class="relative w-full md:max-w-sm">
+                            <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+                            <input id="branch-search" type="search" placeholder="Search branch, city, or address..." class="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition focus:border-electricCyan focus:ring-4 focus:ring-electricCyan/10">
+                        </div>
+                    </div>
+
+                    <div id="luzon-subregions" class="flex flex-wrap gap-2 mb-6">
+                        <button class="area-filter is-selected" data-area="all">All Luzon</button>
+                        <button class="area-filter" data-area="Laguna">Laguna</button>
+                        <button class="area-filter" data-area="Cavite">Cavite</button>
+                        <button class="area-filter" data-area="Rizal">Rizal</button>
+                    </div>
+
+                    <div id="branch-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+                    <div id="no-branches" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+                        <i data-lucide="map-pin-off" class="w-8 h-8 mx-auto text-slate-300"></i>
+                        <p class="font-bold text-slate-800 mt-3">No branches found</p>
+                        <p class="text-sm text-slate-500 mt-1">Try another keyword or select a different area.</p>
+                    </div>
+
+                    <div id="visayas-panel" class="hidden rounded-3xl border border-slate-200 bg-white px-6 py-16 sm:px-12 text-center shadow-sm">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-50 text-royalBlue flex items-center justify-center mx-auto">
+                            <i data-lucide="construction" class="w-8 h-8"></i>
+                        </div>
+                        <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-electricCyan mt-6">Expanding our network</p>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-950 mt-2">Visayas is coming soon.</h3>
+                        <p class="max-w-xl mx-auto text-sm text-slate-500 leading-relaxed mt-3">
+                            We're working to bring Royal Connect closer to more communities. Branch information for the Visayas region will be announced here.
+                        </p>
+                    </div>
+
+                    <p class="mt-6 text-xs text-slate-400 text-center">
+                        Branch schedules may change during holidays. Please contact Customer Care before visiting if you need confirmation.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT CTA -->
+        <section class="pb-16 sm:pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="relative overflow-hidden rounded-3xl bg-[#07152f] px-6 py-10 sm:px-10 sm:py-12 text-white">
+                    <div class="absolute -right-12 -top-24 h-72 w-72 rounded-full bg-electricCyan/20 blur-3xl"></div>
+                    <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-7">
+                        <div class="max-w-2xl">
+                            <span class="text-xs font-extrabold uppercase tracking-[0.18em] text-electricCyan">We're here to help</span>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-3">Need assistance before your visit?</h3>
+                            <p class="text-sm text-slate-300 mt-3 leading-relaxed">Our team can help with your inquiries, technical concerns, and account-related questions.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="support.html" class="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-slate-950 hover:bg-electricCyan hover:text-white transition">
+                                <i data-lucide="headset" class="w-4 h-4"></i> Contact Support
+                            </a>
+                            <a href="tel:#8822" class="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-5 py-3 text-sm font-bold text-white hover:bg-white/20 transition">
+                                <i data-lucide="phone" class="w-4 h-4"></i> Call #8822
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-obsidian text-slate-300 border-t border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+
+                <div class="lg:col-span-2">
+
+                    <a href="index.html" class="inline-flex items-center">
+                        <img src="assets/Royal Connect logo-03 white.png" alt="Royal Connect" class="h-11 w-auto object-contain">
+                    </a>
+
+                    <p class="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">
+                        Konektodo Tayo! Pure fiber internet and crystal-clear digital cable television engineered for modern homes and businesses across Luzon and Mindanao.
+                    </p>
+
+                    <div class="flex items-center gap-3 mt-6">
+
+                        <a href="support.html" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-electricCyan text-white px-4 py-2.5 rounded-xl transition">
+                            <i data-lucide="headset" class="w-4 h-4"></i>
+                            24/7 Customer Care
+                        </a>
+
+                        <a href="iso-certified.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-400/20 px-3 py-2.5 rounded-xl">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            ISO Certified
+                        </a>
+
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Apply Now</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="application.html" class="hover:text-electricCyan transition">Online Application</a></li>
+                        <li><a href="corporate.html" class="hover:text-electricCyan transition">Corporate & SME</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Services</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="internet-free-tv.html" class="hover:text-electricCyan transition">Internet Free TV Access</a></li>
+                        <li><a href="channel-lineup.html" class="hover:text-electricCyan transition">Channel Line-up</a></li>
+                        <li><a href="cable-only.html" class="hover:text-electricCyan transition">Cable Only</a></li>
+                        <li><a href="promos.html" class="hover:text-electricCyan transition">Latest Promos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="about-us.html" class="hover:text-electricCyan transition">About Us</a></li>
+                        <li><a href="branches.html" class="hover:text-electricCyan transition">Branches</a></li>
+                        <li><a href="faqs.html" class="hover:text-electricCyan transition">FAQs</a></li>
+                        <li><a href="troubleshooting.html" class="hover:text-electricCyan transition">Troubleshooting</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-electricCyan transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+
+                <p>&copy; 2026 Royal Connect · Royal Cablevision Corporation. All rights reserved.</p>
+
+                <div class="flex items-center gap-5">
+                    <a href="blog.html" class="hover:text-slate-300">Blog</a>
+                    <a href="tips-and-tricks.html" class="hover:text-slate-300">Tips & Tricks</a>
+                    <a href="testimonials.html" class="hover:text-slate-300">Testimonials</a>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- SIGN UP MODAL -->
+    <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+
+        <div class="w-full max-w-md rounded-3xl bg-white text-slate-900 p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+
+            <button type="button" onclick="closeSignupModal()" aria-label="Close modal"
+                class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <span class="text-[11px] font-bold uppercase tracking-wider text-royalBlue bg-blue-50 px-3 py-1 rounded-full">
+                Subscriber Portal
+            </span>
+
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-3">Create Your Account</h3>
+
+            <p class="text-xs text-slate-500 mt-1">
+                Manage your Royal Connect billing, speed upgrades, and support tickets.
+            </p>
+
+            <form id="signup-form" class="mt-5 space-y-3.5">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                    <input type="email" required placeholder="juan@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+
+                    <div class="relative">
+                        <input id="signup-password" type="password" required placeholder="Minimum 8 characters" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+
+                        <button type="button" onclick="togglePassword('signup-password', this)" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
+
+                    <div class="relative">
+                        <input id="signup-confirm-password" type="password" required placeholder="Re-enter password" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+
+                        <button type="button" onclick="togglePassword('signup-confirm-password', this)" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="signup-feedback" class="hidden"></div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-royalBlue hover:bg-obsidian text-white font-bold text-sm transition cursor-pointer">
+                    Create Account
+                </button>
+
+                <button type="button" onclick="continueWithGoogle()" class="w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition cursor-pointer">
+                    Continue with Google
+                </button>
+
+                <p class="text-center text-xs text-slate-500 pt-1">
+                    Already have an account?
+                    <button type="button" onclick="showLoginNotice()" class="font-bold text-royalBlue hover:underline cursor-pointer">Log in</button>
+                </p>
+
+            </form>
+        </div>
+    </div>
+
+
+    
+    <!-- APPLICATION MODAL -->
+    
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

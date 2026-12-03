@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Apply for Royal Connect internet and cable subscriptions.">
+    <title>Online Application | Royal Connect — Konektodo Tayo!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background: #f3f6fb; }
+        .application-shell { background: radial-gradient(circle at 10% 0%, rgba(0,168,232,.22), transparent 30%), radial-gradient(circle at 90% 10%, rgba(244,123,32,.16), transparent 24%), linear-gradient(135deg,#050811 0%,#0a1a35 55%,#0f3d91 100%); }
+        .form-control { width:100%; border:1px solid #dbe3ee; background:#fff; border-radius:12px; padding:12px 14px; color:#172033; font-size:14px; outline:none; transition:.18s ease; }
+        .form-control:focus { border-color:#00a8e8; box-shadow:0 0 0 3px rgba(0,168,232,.13); }
+        .field-label { display:block; color:#273a5b; font-size:12px; font-weight:800; margin-bottom:7px; letter-spacing:.01em; }
+        .section-card { background:#fff; border:1px solid #e5eaf1; border-radius:20px; padding:22px; box-shadow:0 12px 32px rgba(15,35,70,.045); }
+        .section-kicker { display:inline-flex; align-items:center; gap:8px; color:#0f3d91; background:#edf5ff; border-radius:999px; padding:6px 11px; font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+        .required-star { color:#f47b20; }
+        .step-dot { display:flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:999px; background:#e7edf5; color:#60718b; font-size:12px; font-weight:800; }
+        .step-dot.active { background:#0f3d91; color:white; box-shadow:0 0 0 5px rgba(15,61,145,.10); }
+        .step-dot.done { background:#00a878; color:white; }
+        .file-control { border:1.5px dashed #bdcadd; border-radius:14px; padding:15px; background:#f9fbfe; }
+        .hide { display:none !important; }
+        @media (min-width:768px) { .section-card { padding:28px; } }
+    </style>
+</head>
+<body class="antialiased text-slate-800">
+    <header class="application-shell text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-12">
+            <div class="flex justify-center">
+                <a href="index.html" aria-label="Royal Connect home" class="inline-flex items-center justify-center">
+                    <img src="assets/Royal Connect logo-03 white.png" alt="Royal Connect" class="h-14 sm:h-16 w-auto max-w-[240px] object-contain">
+                </a>
+            </div>
+            <div class="text-center max-w-3xl mx-auto mt-8">
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] sm:text-xs font-extrabold uppercase tracking-[.18em] text-cyan-100">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i> Official Subscriber Application
+                </span>
+                <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight mt-5 leading-tight">Let's get you <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-orange-300">connected.</span></h1>
+                <p class="text-sm sm:text-base text-slate-300 mt-4 leading-relaxed">Apply for a Royal Connect internet or cable subscription in one convenient form.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-5 pb-16">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-4 sm:px-7 py-5 mb-5">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="step-dot active" id="step-dot-1">1</span>
+                    <div><p class="text-xs font-extrabold text-slate-800">Subscription</p><p class="text-[10px] text-slate-500 hidden sm:block">Region and package</p></div>
+                </div>
+                <div class="h-px bg-slate-200 flex-1"></div>
+                <div class="flex items-center gap-3">
+                    <span class="step-dot" id="step-dot-2">2</span>
+                    <div><p class="text-xs font-extrabold text-slate-500" id="step-label-2">Applicant</p><p class="text-[10px] text-slate-400 hidden sm:block">Contact and address</p></div>
+                </div>
+                <div class="h-px bg-slate-200 flex-1"></div>
+                <div class="flex items-center gap-3">
+                    <span class="step-dot" id="step-dot-3">3</span>
+                    <div><p class="text-xs font-extrabold text-slate-500" id="step-label-3">Requirements</p><p class="text-[10px] text-slate-400 hidden sm:block">Documents and consent</p></div>
+                </div>
+            </div>
+        </div>
+
+        <form id="central-application-form" class="space-y-5" enctype="multipart/form-data" novalidate>
+            <input type="text" name="website" id="website" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <section class="section-card application-step" data-step="1">
+                <div class="flex items-start justify-between gap-4 mb-6">
+                    <div>
+                        <span class="section-kicker"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Step 01</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-3">Choose your subscription</h2>
+                        <p class="text-sm text-slate-500 mt-1">Available packages will update based on your selections.</p>
+                    </div>
+                    <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-blue-50 text-royalBlue items-center justify-center"><i data-lucide="package-check" class="w-5 h-5"></i></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="field-label" for="region">Service Region <span class="required-star">*</span></label>
+                        <select class="form-control" id="region" name="region" required>
+                            <option value="">Select region</option><option value="Luzon">Luzon</option><option value="Visayas">Visayas</option><option value="Mindanao">Mindanao</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="account_type">Account Type <span class="required-star">*</span></label>
+                        <select class="form-control" id="account_type" name="account_type" required>
+                            <option value="">Select account type</option><option value="Residential">Residential</option><option value="Corporate">Corporate</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="service_type">Subscription Type <span class="required-star">*</span></label>
+                        <select class="form-control" id="service_type" name="service_type" required disabled>
+                            <option value="">Select region and account type first</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="requested_package">Available Package <span class="required-star">*</span></label>
+                        <select class="form-control" id="requested_package" name="requested_package" required disabled>
+                            <option value="">Select subscription type first</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="package-detail" class="hide mt-5 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-cyan-50 p-4">
+                    <p class="text-[10px] uppercase tracking-[.15em] font-extrabold text-royalBlue">Selected package</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
+                        <p id="package-detail-name" class="font-display font-extrabold text-slate-900"></p>
+                        <p id="package-detail-price" class="font-extrabold text-royalBlue"></p>
+                    </div>
+                    <p id="package-detail-note" class="text-xs text-slate-600 mt-1"></p>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button type="button" class="next-step inline-flex items-center gap-2 rounded-xl bg-royalBlue hover:bg-blue-800 px-6 py-3 text-sm font-extrabold text-white transition">Continue <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+            </section>
+
+            <section class="section-card application-step hide" data-step="2">
+                <div class="mb-6">
+                    <span class="section-kicker"><i data-lucide="user-round" class="w-3.5 h-3.5"></i> Step 02</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-3">Applicant information</h2>
+                    <p class="text-sm text-slate-500 mt-1">Please provide accurate contact and installation details.</p>
+                </div>
+                <div id="corporate-fields" class="hide mb-6 rounded-2xl border border-orange-100 bg-orange-50/60 p-4 sm:p-5">
+                    <h3 class="font-extrabold text-sm text-slate-900 mb-4 flex items-center gap-2"><i data-lucide="building-2" class="w-4 h-4 text-orange-500"></i> Corporate Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div><label class="field-label" for="company_name">Company / Business Name <span class="required-star">*</span></label><input class="form-control corporate-required" id="company_name" name="company_name" type="text" placeholder="Registered company name"></div>
+                        <div><label class="field-label" for="business_type">Business Type</label><input class="form-control" id="business_type" name="business_type" type="text" placeholder="e.g. Retail, Office, Hospitality"></div>
+                        <div><label class="field-label" for="authorized_representative">Authorized Representative <span class="required-star">*</span></label><input class="form-control corporate-required" id="authorized_representative" name="authorized_representative" type="text" placeholder="Full name"></div>
+                        <div><label class="field-label" for="designation">Designation / Position <span class="required-star">*</span></label><input class="form-control corporate-required" id="designation" name="designation" type="text" placeholder="e.g. Owner, Manager"></div>
+                        <div class="md:col-span-2"><label class="field-label" for="business_address">Business Address <span class="required-star">*</span></label><input class="form-control corporate-required" id="business_address" name="business_address" type="text" placeholder="Business / office address"></div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div><label class="field-label" for="application_date">Application Date <span class="required-star">*</span></label><input class="form-control" id="application_date" name="application_date" type="date" required></div>
+                    <div><label class="field-label" for="resident_type">Resident Type <span class="required-star">*</span></label><select class="form-control" id="resident_type" name="resident_type" required><option value="">Select resident type</option><option>Renter</option><option>Owner</option><option value="Not Applicable - Corporate">Not Applicable - Corporate</option></select></div>
+                    <div><label class="field-label" for="first_name">First Name <span class="required-star">*</span></label><input class="form-control" id="first_name" name="first_name" type="text" required autocomplete="given-name"></div>
+                    <div><label class="field-label" for="last_name">Last Name <span class="required-star">*</span></label><input class="form-control" id="last_name" name="last_name" type="text" required autocomplete="family-name"></div>
+                    <div><label class="field-label" for="email">Email Address <span class="required-star">*</span></label><input class="form-control" id="email" name="email" type="email" required autocomplete="email"><p class="text-[11px] text-slate-400 mt-1">Please provide an active email address for important notices and your Statement of Account.</p></div>
+                    <div><label class="field-label" for="phone1">Phone Number 1 <span class="required-star">*</span></label><input class="form-control" id="phone1" name="phone1" type="tel" required placeholder="09XX XXX XXXX" autocomplete="tel"></div>
+                    <div><label class="field-label" for="phone2">Phone Number 2 <span class="required-star">*</span></label><input class="form-control" id="phone2" name="phone2" type="tel" required placeholder="09XX XXX XXXX"></div>
+                    <div><label class="field-label" for="street_address">Street Address <span class="required-star">*</span></label><input class="form-control" id="street_address" name="street_address" type="text" required autocomplete="address-line1"></div>
+                    <div><label class="field-label" for="street_address2">Street Address Line 2</label><input class="form-control" id="street_address2" name="street_address2" type="text" autocomplete="address-line2"></div>
+                    <div><label class="field-label" for="city">City / Municipality <span class="required-star">*</span></label><input class="form-control" id="city" name="city" type="text" required autocomplete="address-level2"></div>
+                    <div><label class="field-label" for="province">State / Province <span class="required-star">*</span></label><input class="form-control" id="province" name="province" type="text" required autocomplete="address-level1"></div>
+                    <div><label class="field-label" for="postal_code">Postal / ZIP Code <span class="required-star">*</span></label><input class="form-control" id="postal_code" name="postal_code" type="text" required autocomplete="postal-code"></div>
+                    <div><label class="field-label" for="existing_provider">Existing Internet Provider <span class="required-star">*</span></label><input class="form-control" id="existing_provider" name="existing_provider" type="text" required placeholder="Enter provider or N/A"></div>
+                    <div class="md:col-span-2"><label class="field-label" for="existing_plan">Existing Plan Description <span class="required-star">*</span></label><textarea class="form-control" id="existing_plan" name="existing_plan" rows="2" required placeholder="Current plan / speed / monthly rate, or N/A"></textarea></div>
+                </div>
+                <div class="mt-6 flex items-center justify-between gap-3">
+                    <button type="button" class="prev-step rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50">Back</button>
+                    <button type="button" class="next-step inline-flex items-center gap-2 rounded-xl bg-royalBlue hover:bg-blue-800 px-6 py-3 text-sm font-extrabold text-white transition">Continue <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                </div>
+            </section>
+
+            <section class="section-card application-step hide" data-step="3">
+                <div class="mb-6">
+                    <span class="section-kicker"><i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> Step 03</span>
+                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900 mt-3">Requirements & confirmation</h2>
+                    <p class="text-sm text-slate-500 mt-1">Upload the required documents and complete the remaining application details.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="file-control">
+                        <label class="field-label" for="proof_of_billing">Proof of Billing <span class="required-star">*</span></label>
+                        <input class="block w-full text-xs text-slate-600" id="proof_of_billing" name="proof_of_billing" type="file" required accept=".pdf,.jpg,.jpeg,.png">
+                        <p class="text-[11px] text-slate-400 mt-2">PDF, JPG, or PNG · Maximum 5 MB</p>
+                    </div>
+                    <div class="file-control">
+                        <label class="field-label" for="valid_id">Valid ID <span class="required-star">*</span></label>
+                        <input class="block w-full text-xs text-slate-600" id="valid_id" name="valid_id" type="file" required accept=".pdf,.jpg,.jpeg,.png">
+                        <p class="text-[11px] text-slate-400 mt-2">PDF, JPG, or PNG · Maximum 5 MB</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                    <div><label class="field-label" for="lead_source">How did you know about us? <span class="required-star">*</span></label><select class="form-control" id="lead_source" name="lead_source" required><option value="">Select an option</option><option>News</option><option>Facebook</option><option>Instagram</option><option>Billboard</option><option>Sales Agent</option><option>Building Admin</option><option>Flyers</option><option>Tarpaulin</option><option>Referrals</option></select></div>
+                    <div><label class="field-label" for="sales_agent">Name of Sales Agent <span class="required-star">*</span></label><input class="form-control" id="sales_agent" name="sales_agent" type="text" required placeholder="Enter name or N/A"></div>
+                    <div class="md:col-span-2"><label class="field-label" for="contact_person">Name of Contact Person <span class="required-star">*</span></label><input class="form-control" id="contact_person" name="contact_person" type="text" required placeholder="Enter contact person or N/A"></div>
+                    <div class="md:col-span-2">
+                        <label class="field-label" for="soa_preference">Preferred Statement of Account Delivery <span class="required-star">*</span></label>
+                        <select class="form-control" id="soa_preference" name="soa_preference" required><option value="">Choose delivery method</option><option>Email</option><option>Viber</option><option>myRC Account</option><option>SMS</option></select>
+                    </div>
+                </div>
+                <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+                    <h3 class="font-extrabold text-sm text-slate-900">Privacy Policy & Consent</h3>
+                    <p class="text-xs leading-relaxed text-slate-600 mt-3">DISCLAIMER: In compliance with Republic Act No. 10173, otherwise known as the Data Privacy Act of 2012 (the “Data Privacy Act”), its implementing rules and regulations and relevant issuance of the National Privacy Commission of the Philippines, Royal Cablevision wishes to secure your consent for Royal Cable to obtain, collect, store, retain, receive, transmit, derive or otherwise process or have access to your personal information (as defined under Data Privacy Act). By signifying your consent to the Terms and Conditions of this agreement, you likewise give your consent to the processing of your personal information for the purposes provided under this agreement.</p>
+                    <a href="privacy-policy.html" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-bold text-royalBlue hover:underline mt-3">Read Royal Connect Privacy Policy <i data-lucide="external-link" class="w-3 h-3"></i></a>
+                    <label class="flex items-start gap-3 mt-4 text-xs text-slate-700"><input type="checkbox" name="privacy_consent" value="yes" required class="mt-0.5 accent-blue-800"><span>I have read the privacy notice and consent to the collection and processing of my personal information for this application. <span class="required-star">*</span></span></label>
+                    <label class="flex items-start gap-3 mt-3 text-xs text-slate-700"><input type="checkbox" name="accuracy_confirmation" value="yes" required class="mt-0.5 accent-blue-800"><span>I confirm that the information and documents I provided are true and accurate. <span class="required-star">*</span></span></label>
+                </div>
+                <div class="mt-6 flex items-center justify-between gap-3">
+                    <button type="button" class="prev-step rounded-xl border border-slate-200 px-5 py-3 text-sm font-bold text-slate-600 hover:bg-slate-50">Back</button>
+                    <button type="submit" id="submit-application" class="inline-flex items-center gap-2 rounded-xl bg-[#F47B20] hover:bg-[#e96712] px-6 py-3 text-sm font-extrabold text-white shadow-lg shadow-orange-100 transition"><i data-lucide="send" class="w-4 h-4"></i> Submit Application</button>
+                </div>
+            </section>
+
+            <div id="application-feedback" class="hide rounded-2xl p-5 text-sm" role="status" aria-live="polite"></div>
+        </form>
+        <p class="text-center text-[11px] text-slate-400 mt-7">Royal Connect · Konektodo Tayo! · <a href="index.html" class="text-royalBlue font-bold hover:underline">Return to website</a></p>
+    </main>
+    <script src="js/application.js"></script>
+</body>
+</html>

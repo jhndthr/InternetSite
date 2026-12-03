@@ -1,0 +1,3 @@
+api/config.php
+api/private_uploads/*
+!api/private_uploads/.htaccess

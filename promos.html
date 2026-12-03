@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promos & Offers | Royal Connect — Konektodo Tayo!</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --rc-light-blue: #DAF0F6;
+            --rc-yellow: #F9F07B;
+            --rc-mid-blue: #416DB5;
+            --rc-blue: #3A4EA2;
+            --rc-electric-blue: #303D92;
+            --rc-deep-blue: #2B3275;
+            --rc-orange: #F89933;
+            --rc-happy-orange: #F47B20;
+            --rc-orange-red: #F15825;
+        }
+
+        body {
+            background: #ffffff;
+        }
+
+        .promo-slide {
+            display: none;
+            animation: promoFade .55s ease;
+        }
+
+        .promo-slide.active {
+            display: block;
+        }
+
+        @keyframes promoFade {
+            from { opacity: .35; }
+            to { opacity: 1; }
+        }
+
+        .promo-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: #cbd5e1;
+            transition: all .3s ease;
+        }
+
+        .promo-dot.active {
+            width: 28px;
+            background: var(--rc-happy-orange);
+        }
+
+        .history-card {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .history-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(43, 50, 117, .12);
+        }
+
+        .winner-card {
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .winner-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 40px rgba(43, 50, 117, .12);
+        }
+
+        .video-play-button {
+            transition: transform .3s ease, background .3s ease;
+        }
+
+        .winner-card:hover .video-play-button {
+            transform: scale(1.12);
+            background: var(--rc-orange-red);
+        }
+
+        .video-modal {
+            background: rgba(10, 15, 35, .88);
+            backdrop-filter: blur(10px);
+        }
+
+        .apply-modal-panel input,
+        .apply-modal-panel select,
+        .apply-modal-panel textarea {
+            background-color: #ffffff;
+            color: #24304f;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .promo-slide {
+                animation: none;
+            }
+
+            .history-card,
+            .winner-card,
+            .video-play-button {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-electricCyan selection:text-white">
+
+    <!-- ==========================================
+         HEADER + HERO BACKGROUND
+    =========================================== -->
+    <div class="relative w-full overflow-hidden bg-obsidian">
+
+        <div class="absolute inset-0 z-0">
+            <img
+                src="assets/channel-line-up.jpg"
+                alt=""
+                class="absolute inset-0 w-full h-full object-cover object-center"
+            >
+
+            <div class="absolute inset-0 bg-gradient-to-b from-[#07152f]/80 via-[#092653]/85 to-[#07152f]/95"></div>
+
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(0,168,232,0.22),transparent_60%)]"></div>
+        </div>
+
+        <!-- HEADER -->
+        <header id="main-header" class="relative top-0 left-0 w-full z-40 !bg-transparent backdrop-blur-none border-b-0 text-white transition-all duration-300">
+
+            <div class="w-full max-w-none mx-auto px-8 sm:px-12 lg:px-16 xl:px-20 h-20 grid grid-cols-[1fr_auto_1fr] items-center">
+
+                <!-- Brand Logo -->
+                <a href="index.html" class="flex items-center shrink-0 justify-self-start">
+                    <img src="assets/Royal Connect logo-03 white.png" alt="Royal Connect" class="h-10 w-auto max-w-[190px] object-contain">
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav id="desktop-nav" class="hidden md:flex items-center justify-center gap-8 lg:gap-10 text-sm font-semibold text-slate-300 transition-colors whitespace-nowrap">
+
+                    <a href="index.html" class="shrink-0 hover:text-electricCyan transition-colors">Home</a>
+
+                    <!-- Services -->
+                    <div class="relative group shrink-0">
+                        <button type="button" class="flex items-center gap-1 whitespace-nowrap hover:text-electricCyan transition-colors">
+                            Services
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </button>
+
+                        <div class="absolute left-0 top-full pt-4 w-60 hidden group-hover:block group-focus-within:block z-50">
+                            <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-2">
+                                <a href="internet-free-tv.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Internet Free TV Access</a>
+                                <a href="channel-lineup.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Channel Line-up</a>
+                                <a href="cable-only.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Cable Only</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="corporate.html" class="shrink-0 hover:text-electricCyan transition-colors">Corporate</a>
+                    <a href="promos.html" class="shrink-0 text-electricCyan transition-colors">Promos</a>
+
+                    <!-- More -->
+                    <div class="relative group shrink-0">
+                        <button type="button" class="flex items-center gap-1 whitespace-nowrap hover:text-electricCyan transition-colors">
+                            More
+                            <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                        </button>
+
+                        <div class="absolute right-0 top-full pt-4 w-60 hidden group-hover:block group-focus-within:block z-50">
+                            <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-2 max-h-[70vh] overflow-y-auto">
+                                <a href="support.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Support</a>
+                                <a href="faqs.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">FAQs</a>
+                                <a href="blog.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Blog</a>
+                                <a href="troubleshooting.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Troubleshooting</a>
+                                <a href="tips-and-tricks.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Tips & Tricks</a>
+                                <a href="branches.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Branches</a>
+                                <a href="testimonials.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Testimonials</a>
+                                <a href="about-us.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">About Us</a>
+                                <a href="iso-certified.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">ISO Certified</a>
+                                <a href="privacy-policy.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Privacy Policy</a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="flex items-center justify-end gap-2 shrink-0 justify-self-end">
+
+                    <a id="header-support-btn" href="support.html"
+                        class="hidden 2xl:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-white/15 hover:bg-white/10 transition whitespace-nowrap">
+                        <i data-lucide="headset" class="w-4 h-4 text-electricCyan"></i>
+                        Support
+                    </a>
+
+                    <button type="button" id="header-apply-btn" onclick="openApplyModal('Internet Application')"
+                        class="inline-flex items-center gap-1.5 bg-[#F47B20] hover:bg-[#F15825] text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap">
+                        <span>Apply Now</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button onclick="openSignupModal()" id="header-cta-btn"
+                        class="inline-flex items-center gap-1.5 bg-white text-obsidian hover:bg-electricCyan hover:text-white font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer">
+                        <span>Sign Up</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false"
+                        class="xl:hidden p-2 rounded-xl bg-white/10 border border-white/15 text-current">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobile-menu" class="hidden xl:hidden bg-white text-slate-900 border-b border-slate-200 px-4 pt-3 pb-5 shadow-xl max-h-[75vh] overflow-y-auto">
+                <div class="space-y-1">
+
+                    <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">Home</a>
+
+                    <details class="group rounded-xl">
+                        <summary class="flex items-center justify-between cursor-pointer px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">
+                            Services <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </summary>
+
+                        <div class="pl-4 pb-2">
+                            <a href="internet-free-tv.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Internet Free TV Access</a>
+                            <a href="channel-lineup.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Channel Line-up</a>
+                            <a href="cable-only.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Cable Only</a>
+                        </div>
+                    </details>
+
+                    <a href="corporate.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">Corporate</a>
+                    <a href="promos.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-[#303D92] bg-[#DAF0F6]">Promos</a>
+
+                    <details class="group rounded-xl">
+                        <summary class="flex items-center justify-between cursor-pointer px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">
+                            More <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </summary>
+
+                        <div class="pl-4 pb-2">
+                            <a href="support.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Support</a>
+                            <a href="faqs.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">FAQs</a>
+                            <a href="blog.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Blog</a>
+                            <a href="troubleshooting.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Troubleshooting</a>
+                            <a href="tips-and-tricks.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Tips & Tricks</a>
+                            <a href="branches.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Branches</a>
+                            <a href="testimonials.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Testimonials</a>
+                            <a href="about-us.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">About Us</a>
+                            <a href="iso-certified.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">ISO Certified</a>
+                            <a href="privacy-policy.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Privacy Policy</a>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </header>
+
+        <!-- PROMOS HERO -->
+        <section class="relative z-10 w-full min-h-[360px] flex items-center justify-center text-center text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-[#F9F07B] bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+                    <i data-lucide="gift" class="w-4 h-4"></i>
+                    Royal Connect Promotions
+                </span>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white max-w-4xl mx-auto mt-6 leading-[1.1]">
+                    More Rewards.
+                    <span class="text-[#F47B20]">More Reasons</span>
+                    to Connect.
+                </h1>
+
+                <p class="mt-5 text-sm sm:text-base lg:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                    Discover exciting promotions, look back at our past campaigns, and hear the stories of our lucky winners.
+                </p>
+
+                <a href="#existing-promos"
+                    class="inline-flex items-center gap-2 mt-8 px-7 py-3.5 rounded-xl bg-[#F47B20] hover:bg-[#F15825] text-white font-bold text-sm shadow-lg transition">
+                    Explore Our Promos
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+
+            </div>
+        </section>
+    </div>
+
+
+    <main class="bg-white">
+
+        <!-- ==========================================
+             SECTION 1: EXISTING PROMOS SLIDER
+        =========================================== -->
+        <section id="existing-promos" class="relative bg-white py-20 overflow-hidden">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-10">
+
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#F47B20]">
+                            Don't Miss Out
+                        </span>
+
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#303D92] mt-3">
+                            Existing Promos
+                        </h2>
+
+                        <p class="text-slate-500 text-sm sm:text-base mt-3 max-w-xl leading-relaxed">
+                            Check out our latest offers and exciting rewards. Find the right promotion and enjoy more with Royal Connect.
+                        </p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button id="promo-prev" aria-label="Previous promotion"
+                            class="w-11 h-11 rounded-full border border-[#DAF0F6] text-[#303D92] hover:bg-[#303D92] hover:text-white transition flex items-center justify-center">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+
+                        <button id="promo-next" aria-label="Next promotion"
+                            class="w-11 h-11 rounded-full bg-[#F47B20] text-white hover:bg-[#F15825] transition flex items-center justify-center">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- SLIDER -->
+                <div class="relative overflow-hidden rounded-[28px]">
+
+                    <!-- Slide 1 -->
+                    <div class="promo-slide active relative min-h-[380px] sm:min-h-[440px] rounded-[28px] overflow-hidden">
+                        <img src="" alt="Hakot Panalo promotional campaign"
+                            class="absolute inset-0 w-full h-full object-cover">
+
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#17265B]/95 via-[#17265B]/70 to-transparent"></div>
+
+                        <div class="relative z-10 min-h-[380px] sm:min-h-[440px] flex items-center p-7 sm:p-12 lg:p-16">
+                            <div class="max-w-xl text-white">
+                                <span class="inline-flex px-3 py-1.5 rounded-full bg-[#F47B20] text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+                                    Featured Promotion
+                                </span>
+
+                                <h3 class="font-display font-extrabold text-3xl sm:text-5xl mt-5 leading-tight">
+                                    Hakot Panalo.
+                                    <span class="text-[#F9F07B]">Instant Pa-Premyo!</span>
+                                </h3>
+
+                                <p class="text-sm sm:text-base text-white/80 mt-4 max-w-lg leading-relaxed">
+                                    Discover exciting rewards and get a chance to be one of our lucky winners.
+                                </p>
+
+                                <a href="#promo-history"
+                                    class="inline-flex items-center gap-2 mt-7 bg-[#F47B20] hover:bg-[#F15825] px-6 py-3 rounded-xl text-sm font-bold transition">
+                                    Explore Promo History
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="promo-slide relative min-h-[380px] sm:min-h-[440px] rounded-[28px] overflow-hidden">
+                        <img src="assets/raf-2.jpg" alt="Refer a Friend promotion"
+                            class="absolute inset-0 w-full h-full object-cover">
+
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#17265B]/95 via-[#17265B]/70 to-transparent"></div>
+
+                        <div class="relative z-10 min-h-[380px] sm:min-h-[440px] flex items-center p-7 sm:p-12 lg:p-16">
+                            <div class="max-w-xl text-white">
+                                <span class="inline-flex px-3 py-1.5 rounded-full bg-[#F47B20] text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+                                    Referral Campaign
+                                </span>
+
+                                <h3 class="font-display font-extrabold text-3xl sm:text-5xl mt-5 leading-tight">
+                                    Refer a Friend.
+                                    <span class="text-[#F9F07B]">Enjoy Rewards Together.</span>
+                                </h3>
+
+                                <p class="text-sm sm:text-base text-white/80 mt-4 max-w-lg leading-relaxed">
+                                    Share the Royal Connect experience with friends and family.
+                                </p>
+
+                                <a href="#promo-history"
+                                    class="inline-flex items-center gap-2 mt-7 bg-[#F47B20] hover:bg-[#F15825] px-6 py-3 rounded-xl text-sm font-bold transition">
+                                    View Campaign
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="promo-slide relative min-h-[380px] sm:min-h-[440px] rounded-[28px] overflow-hidden">
+                        <img src="assets/switch-2.jpg" alt="Switcher promotional campaign"
+                            class="absolute inset-0 w-full h-full object-cover">
+
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#17265B]/95 via-[#17265B]/70 to-transparent"></div>
+
+                        <div class="relative z-10 min-h-[380px] sm:min-h-[440px] flex items-center p-7 sm:p-12 lg:p-16">
+                            <div class="max-w-xl text-white">
+                                <span class="inline-flex px-3 py-1.5 rounded-full bg-[#F47B20] text-white text-[10px] sm:text-xs font-extrabold uppercase tracking-wider">
+                                    Exclusive Offer
+                                </span>
+
+                                <h3 class="font-display font-extrabold text-3xl sm:text-5xl mt-5 leading-tight">
+                                    Switch to
+                                    <span class="text-[#F9F07B]">Royal Connect.</span>
+                                </h3>
+
+                                <p class="text-sm sm:text-base text-white/80 mt-4 max-w-lg leading-relaxed">
+                                    Experience reliable connectivity and discover the benefits of joining Royal Connect.
+                                </p>
+
+                                <button type="button" onclick="openApplyModal('Royal Connect Application')"
+                                    class="inline-flex items-center gap-2 mt-7 bg-[#F47B20] hover:bg-[#F15825] px-6 py-3 rounded-xl text-sm font-bold transition">
+                                    Apply Now
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slider indicators -->
+                <div id="promo-slider-dots" class="flex justify-center items-center gap-2 mt-7">
+                    <button class="promo-dot active" aria-label="Go to promotion 1"></button>
+                    <button class="promo-dot" aria-label="Go to promotion 2"></button>
+                    <button class="promo-dot" aria-label="Go to promotion 3"></button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             SECTION 2: PROMO HISTORY
+        =========================================== -->
+        <section id="promo-history" class="bg-[#F8FAFC] py-20 border-y border-slate-100">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#F47B20]">
+                        Looking Back
+                    </span>
+
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#303D92] mt-3">
+                        Our Promo History
+                    </h2>
+
+                    <p class="text-slate-500 text-sm sm:text-base mt-4 leading-relaxed">
+                        Take a look back at the campaigns, special offers, and exciting promotions we've shared with our subscribers.
+                    </p>
+                </div>
+
+                <!-- History Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                    <!-- HISTORY 1 -->
+                    <article class="history-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="" alt="Hakot Panalo Instant Pa-Premyo"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-[#303D92] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                                Promo Campaign
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                                <i data-lucide="calendar-days" class="w-4 h-4 text-[#F47B20]"></i>
+                                September 10, 2026
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-3">
+                                Hakot Panalo Instant Pa-Premyo Promo 2026
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                                An exciting rewards campaign created to give our subscribers more reasons to celebrate.
+                            </p>
+
+                            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400">Promo History</span>
+                                <a href="" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-2 text-sm font-extrabold text-[#F47B20] hover:text-[#F15825] transition">
+                                    Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- HISTORY 2 -->
+                    <article class="history-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/raf-2.jpg" alt="One Royal One Connection campaign"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-[#303D92] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                                Anniversary Campaign
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                                <i data-lucide="calendar-days" class="w-4 h-4 text-[#F47B20]"></i>
+                                June 19, 2026
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-3">
+                                One Royal, One Connection
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                                Celebrating connection, community, and the people who continue to be part of our journey.
+                            </p>
+
+                            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400">Promo History</span>
+                                <a href="" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-2 text-sm font-extrabold text-[#F47B20] hover:text-[#F15825] transition">
+                                    Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- HISTORY 3 -->
+                    <article class="history-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/switch-2.jpg" alt="Scratch and Win campaign"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-[#303D92] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                                Subscriber Rewards
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                                <i data-lucide="calendar-days" class="w-4 h-4 text-[#F47B20]"></i>
+                                June 8, 2026
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-3">
+                                Scratch & Win
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                                A special campaign bringing exciting surprises and rewards to participating subscribers.
+                            </p>
+
+                            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400">Promo History</span>
+                                <a href="" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-2 text-sm font-extrabold text-[#F47B20] hover:text-[#F15825] transition">
+                                    Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- HISTORY 4 -->
+                    <article class="history-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="" alt="Hakot Panalo 2025"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-slate-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                                Past Promotion
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                                <i data-lucide="calendar-days" class="w-4 h-4 text-[#F47B20]"></i>
+                                September 11, 2025
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-3">
+                                Hakot Panalo, Instant Pa-Premyo!
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                                A previous subscriber rewards campaign featuring exciting prizes and promotional activities.
+                            </p>
+
+                            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400">Past Campaign</span>
+                                <a href="" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-2 text-sm font-extrabold text-[#F47B20] hover:text-[#F15825] transition">
+                                    Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- HISTORY 5 -->
+                    <article class="history-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/channel-line-up.jpg" alt="Todomaxx sa Tag Ulan"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-slate-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                                Past Promotion
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                                <i data-lucide="calendar-days" class="w-4 h-4 text-[#F47B20]"></i>
+                                August 19, 2025
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-3">
+                                Todomaxx sa Tag Ulan
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                                A past promotional campaign from Royal Cable.
+                            </p>
+
+                            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400">Past Campaign</span>
+                                <a href="" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-2 text-sm font-extrabold text-[#F47B20] hover:text-[#F15825] transition">
+                                    Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- HISTORY 6 -->
+                    <article class="history-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+                        <div class="relative aspect-[16/10] overflow-hidden">
+                            <img src="assets/raf-2.jpg" alt="33 Years of Trusted Connectivity"
+                                class="w-full h-full object-cover">
+                            <span class="absolute top-4 left-4 bg-slate-600 text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-full">
+                                Anniversary
+                            </span>
+                        </div>
+
+                        <div class="p-6">
+                            <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold">
+                                <i data-lucide="calendar-days" class="w-4 h-4 text-[#F47B20]"></i>
+                                August 19, 2025
+                            </div>
+
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-3">
+                                Celebrating 33 Years of Trusted Connectivity
+                            </h3>
+
+                            <p class="text-sm text-slate-500 mt-3 leading-relaxed">
+                                Celebrating years of connecting communities and bringing people closer together.
+                            </p>
+
+                            <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400">Company History</span>
+                                <a href="" target="_blank" rel="noopener"
+                                    class="inline-flex items-center gap-2 text-sm font-extrabold text-[#F47B20] hover:text-[#F15825] transition">
+                                    Read More <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="text-center mt-12">
+                    <a href="" target="_blank" rel="noopener"
+                        class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-[#303D92] text-[#303D92] hover:bg-[#303D92] hover:text-white font-bold text-sm transition">
+                        View More Promo History
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             SECTION 3: WINNERS VIDEO TESTIMONIALS
+        =========================================== -->
+        <section id="winner-testimonials" class="bg-white py-20">
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-2xl mx-auto mb-12">
+
+                    <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#F47B20]">
+                        <i data-lucide="video" class="w-4 h-4"></i>
+                        Real Stories
+                    </span>
+
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#303D92] mt-3">
+                        Real Winners. Real Stories.
+                    </h2>
+
+                    <p class="text-slate-500 text-sm sm:text-base mt-4 leading-relaxed">
+                        Hear directly from our lucky winners as they share their exciting experiences and memorable moments with Royal Connect.
+                    </p>
+
+                </div>
+
+                <!-- WINNER VIDEOS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                    <!-- VIDEO 1 -->
+                    <article class="winner-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+
+                        <button type="button"
+                            onclick="openWinnerVideo('assets/videos/winner-1.mp4', 'Royal Connect Winner Testimonial')"
+                            class="relative block w-full aspect-video bg-[#2B3275] overflow-hidden group">
+
+                            <img src="" alt="Winner testimonial video"
+                                class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500">
+
+                            <div class="absolute inset-0 bg-[#17265B]/30"></div>
+
+                            <span class="video-play-button absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#F47B20] text-white flex items-center justify-center shadow-xl">
+                                <i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i>
+                            </span>
+
+                            <span class="absolute bottom-4 left-4 text-white text-[10px] font-extrabold uppercase tracking-wider bg-black/40 px-3 py-1.5 rounded-full">
+                                Winner Story
+                            </span>
+                        </button>
+
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-[#F47B20] uppercase tracking-wider">Customer Testimonial</span>
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-2">
+                                A Winning Moment
+                            </h3>
+                            <p class="text-sm text-slate-500 mt-2">
+                                Watch our winner share their memorable Royal Connect experience.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- VIDEO 2 -->
+                    <article class="winner-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+
+                        <button type="button"
+                            onclick="openWinnerVideo('assets/videos/winner-2.mp4', 'Royal Connect Winner Testimonial')"
+                            class="relative block w-full aspect-video bg-[#2B3275] overflow-hidden group">
+
+                            <img src="assets/raf-2.jpg" alt="Winner testimonial video"
+                                class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500">
+
+                            <div class="absolute inset-0 bg-[#17265B]/30"></div>
+
+                            <span class="video-play-button absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#F47B20] text-white flex items-center justify-center shadow-xl">
+                                <i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i>
+                            </span>
+
+                            <span class="absolute bottom-4 left-4 text-white text-[10px] font-extrabold uppercase tracking-wider bg-black/40 px-3 py-1.5 rounded-full">
+                                Winner Story
+                            </span>
+                        </button>
+
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-[#F47B20] uppercase tracking-wider">Customer Testimonial</span>
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-2">
+                                Sharing the Excitement
+                            </h3>
+                            <p class="text-sm text-slate-500 mt-2">
+                                Get to know the story behind one of our lucky subscribers.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- VIDEO 3 -->
+                    <article class="winner-card bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm">
+
+                        <button type="button"
+                            onclick="openWinnerVideo('assets/videos/winner-3.mp4', 'Royal Connect Winner Testimonial')"
+                            class="relative block w-full aspect-video bg-[#2B3275] overflow-hidden group">
+
+                            <img src="assets/switch-2.jpg" alt="Winner testimonial video"
+                                class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition duration-500">
+
+                            <div class="absolute inset-0 bg-[#17265B]/30"></div>
+
+                            <span class="video-play-button absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-[#F47B20] text-white flex items-center justify-center shadow-xl">
+                                <i data-lucide="play" class="w-7 h-7 fill-current ml-1"></i>
+                            </span>
+
+                            <span class="absolute bottom-4 left-4 text-white text-[10px] font-extrabold uppercase tracking-wider bg-black/40 px-3 py-1.5 rounded-full">
+                                Winner Story
+                            </span>
+                        </button>
+
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-[#F47B20] uppercase tracking-wider">Customer Testimonial</span>
+                            <h3 class="font-display font-extrabold text-xl text-[#303D92] mt-2">
+                                More Reasons to Celebrate
+                            </h3>
+                            <p class="text-sm text-slate-500 mt-2">
+                                Real experiences from the people who make our community special.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="mt-12 text-center">
+                    <p class="text-sm text-slate-500">
+                        Have a winning story to share?
+                    </p>
+                    <a href="support.html"
+                        class="inline-flex items-center gap-2 mt-4 px-7 py-3.5 rounded-xl bg-[#303D92] hover:bg-[#2B3275] text-white font-bold text-sm transition">
+                        Get in Touch
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ==========================================
+             SECTION 4: FINAL CTA
+        =========================================== -->
+        <section class="bg-[#303D92] py-16 sm:py-20 relative overflow-hidden">
+
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute -top-24 -right-20 w-96 h-96 rounded-full border-[50px] border-white"></div>
+                <div class="absolute -bottom-32 -left-20 w-96 h-96 rounded-full border-[50px] border-white"></div>
+            </div>
+
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center">
+
+                <span class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#F9F07B]">
+                    Your Next Winning Moment
+                </span>
+
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white mt-4">
+                    Be Part of the Royal Connect Community.
+                </h2>
+
+                <p class="text-sm sm:text-base text-white/75 max-w-2xl mx-auto mt-5 leading-relaxed">
+                    Stay connected with our latest announcements, promotions, and exciting subscriber rewards.
+                </p>
+
+                <button type="button" onclick="openApplyModal('Royal Connect Application')"
+                    class="inline-flex items-center gap-2 mt-8 px-8 py-4 rounded-xl bg-[#F47B20] hover:bg-[#F15825] text-white font-extrabold text-sm shadow-lg transition">
+                    Apply for Internet
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="bg-obsidian text-slate-300 border-t border-white/10">
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+
+                <div class="lg:col-span-2">
+
+                    <a href="index.html" class="inline-flex items-center">
+                        <img src="assets/Royal Connect logo-03 white.png" alt="Royal Connect" class="h-11 w-auto object-contain">
+                    </a>
+
+                    <p class="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">
+                        Konektodo Tayo! Pure fiber internet and crystal-clear digital cable television engineered for modern homes and businesses across Luzon and Mindanao.
+                    </p>
+
+                    <div class="flex items-center gap-3 mt-6">
+
+                        <a href="support.html" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-electricCyan text-white px-4 py-2.5 rounded-xl transition">
+                            <i data-lucide="headset" class="w-4 h-4"></i>
+                            24/7 Customer Care
+                        </a>
+
+                        <a href="iso-certified.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-400/20 px-3 py-2.5 rounded-xl">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            ISO Certified
+                        </a>
+
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Apply Now</h4>
+
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="application.html" class="hover:text-electricCyan transition">Online Application</a></li>
+                        <li><a href="corporate.html" class="hover:text-electricCyan transition">Corporate & SME</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Services</h4>
+
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="internet-free-tv.html" class="hover:text-electricCyan transition">Internet Free TV Access</a></li>
+                        <li><a href="channel-lineup.html" class="hover:text-electricCyan transition">Channel Line-up</a></li>
+                        <li><a href="cable-only.html" class="hover:text-electricCyan transition">Cable Only</a></li>
+                        <li><a href="promos.html" class="hover:text-electricCyan transition">Latest Promos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="about-us.html" class="hover:text-electricCyan transition">About Us</a></li>
+                        <li><a href="branches.html" class="hover:text-electricCyan transition">Branches</a></li>
+                        <li><a href="faqs.html" class="hover:text-electricCyan transition">FAQs</a></li>
+                        <li><a href="troubleshooting.html" class="hover:text-electricCyan transition">Troubleshooting</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-electricCyan transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+
+                <p>&copy; 2026 Royal Connect · Royal Cablevision Corporation. All rights reserved.</p>
+
+                <div class="flex items-center gap-5">
+                    <a href="blog.html" class="hover:text-slate-300">Blog</a>
+                    <a href="tips-and-tricks.html" class="hover:text-slate-300">Tips & Tricks</a>
+                    <a href="testimonials.html" class="hover:text-slate-300">Testimonials</a>
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- ==========================================
+         SIGN UP MODAL
+    =========================================== -->
+    <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+
+        <div class="w-full max-w-md rounded-3xl bg-white text-slate-900 p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+
+            <button type="button" onclick="closeSignupModal()" aria-label="Close modal"
+                class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <span class="text-[11px] font-bold uppercase tracking-wider text-royalBlue bg-blue-50 px-3 py-1 rounded-full">
+                Subscriber Portal
+            </span>
+
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-3">
+                Create Your Account
+            </h3>
+
+            <p class="text-xs text-slate-500 mt-1">
+                Manage your Royal Connect billing, speed upgrades, and support tickets.
+            </p>
+
+            <form id="signup-form" class="mt-5 space-y-3.5">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                    <input type="email" required placeholder="juan@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+
+                    <div class="relative">
+                        <input id="signup-password" type="password" required placeholder="Minimum 8 characters" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+
+                        <button type="button" onclick="togglePassword('signup-password', this)" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
+
+                    <div class="relative">
+                        <input id="signup-confirm-password" type="password" required placeholder="Re-enter password" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+
+                        <button type="button" onclick="togglePassword('signup-confirm-password', this)" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="signup-feedback" class="hidden"></div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-royalBlue hover:bg-obsidian text-white font-bold text-sm transition cursor-pointer">
+                    Create Account
+                </button>
+
+                <button type="button" onclick="continueWithGoogle()" class="w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition cursor-pointer">
+                    Continue with Google
+                </button>
+
+                <p class="text-center text-xs text-slate-500 pt-1">
+                    Already have an account?
+                    <button type="button" onclick="showLoginNotice()" class="font-bold text-royalBlue hover:underline cursor-pointer">Log in</button>
+                </p>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         APPLICATION MODAL
+    =========================================== -->
+    
+
+
+    <!-- ==========================================
+         WINNER VIDEO MODAL
+    =========================================== -->
+    <div id="winner-video-modal" class="video-modal fixed inset-0 z-[110] hidden items-center justify-center p-4">
+
+        <div class="w-full max-w-4xl relative">
+
+            <button type="button" onclick="closeWinnerVideo()" aria-label="Close video"
+                class="absolute -top-12 right-0 w-10 h-10 rounded-full bg-white/10 hover:bg-[#F47B20] text-white flex items-center justify-center transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="bg-black rounded-2xl overflow-hidden shadow-2xl">
+                <video id="winner-video-player" class="w-full max-h-[75vh]" controls playsinline>
+                    Your browser does not support HTML video.
+                </video>
+            </div>
+
+            <h3 id="winner-video-title" class="text-white font-display font-bold text-lg mt-4">
+                Winner Testimonial
+            </h3>
+
+        </div>
+    </div>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

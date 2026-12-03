@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Connect — Konektodo Tayo! | Pure Fiber & Digital TV</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="antialiased selection:bg-electricCyan selection:text-white">
+
+    <!-- RESPONSIVE STICKY HEADER -->
+    <header id="main-header" class="absolute top-0 left-0 w-full z-40 !bg-transparent backdrop-blur-none border-b-0 text-white transition-all duration-300">
+
+        <div class="w-full max-w-none mx-auto px-8 sm:px-12 lg:px-16 xl:px-20 h-20 grid grid-cols-[1fr_auto_1fr] items-center">
+
+            <!-- Brand Logo -->
+            <a href="index.html" class="flex items-center shrink-0 justify-self-start">
+                <img
+                    src="assets/Royal Connect logo-03 white.png"
+                    alt="Royal Connect"
+                    class="h-10 w-auto max-w-[190px] object-contain"
+                >
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav id="desktop-nav" class="hidden md:flex items-center justify-center gap-8 lg:gap-10 text-sm font-semibold text-slate-300 transition-colors whitespace-nowrap">
+
+                <a href="index.html" class="shrink-0 hover:text-electricCyan transition-colors">Home</a>
+
+                
+
+                <!-- Services -->
+                <div class="relative group shrink-0">
+
+                    <button type="button" class="flex items-center gap-1 whitespace-nowrap hover:text-electricCyan transition-colors">
+                        Services
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+
+                    <div class="absolute left-0 top-full pt-4 w-60 hidden group-hover:block group-focus-within:block z-50">
+                        <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-2">
+                            <a href="internet-free-tv.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Internet Free TV Access</a>
+                            <a href="channel-lineup.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Channel Line-up</a>
+                            <a href="cable-only.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Cable Only</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <a href="corporate.html" class="shrink-0 hover:text-electricCyan transition-colors">Corporate</a>
+                <a href="promos.html" class="shrink-0 hover:text-electricCyan transition-colors">Promos</a>
+
+                <!-- More -->
+                <div class="relative group shrink-0">
+
+                    <button type="button" class="flex items-center gap-1 whitespace-nowrap hover:text-electricCyan transition-colors">
+                        More
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                    </button>
+
+                    <div class="absolute right-0 top-full pt-4 w-60 hidden group-hover:block group-focus-within:block z-50">
+
+                        <div class="bg-slate-900 border border-slate-700 rounded-xl shadow-2xl py-2 max-h-[70vh] overflow-y-auto">
+                            <a href="support.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Support</a>
+                            <a href="faqs.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">FAQs</a>
+                            <a href="blog.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Blog</a>
+                            <a href="troubleshooting.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Troubleshooting</a>
+                            <a href="tips-and-tricks.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Tips & Tricks</a>
+                            <a href="branches.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Branches</a>
+                            <a href="testimonials.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Testimonials</a>
+                            <a href="about-us.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">About Us</a>
+                            <a href="iso-certified.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">ISO Certified</a>
+                            <a href="privacy-policy.html" class="block px-5 py-3 hover:bg-slate-800 hover:text-electricCyan">Privacy Policy</a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="flex items-center justify-end gap-2 shrink-0 justify-self-end">
+
+                <a id="header-support-btn" href="support.html"
+                    class="hidden 2xl:inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300 hover:text-white px-3 py-2 rounded-xl border border-white/15 hover:bg-white/10 transition whitespace-nowrap">
+
+                    <i data-lucide="headset" class="w-4 h-4 text-electricCyan"></i>
+                    Support
+                </a>
+
+                <!-- Apply Now Button -->
+                <button type="button" id="header-apply-btn" onclick="openApplyModal('Internet Application')"
+                    class="inline-flex items-center gap-1.5 bg-[#F47B20] hover:bg-[#F15825] text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap">
+                    <span>Apply Now</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Sign Up Button -->
+                <button onclick="openSignupModal()"
+                    id="header-cta-btn"
+                    class="inline-flex items-center gap-1.5 bg-white text-obsidian hover:bg-electricCyan hover:text-white font-bold text-xs px-3.5 py-2.5 rounded-xl transition-all shadow-md cursor-pointer whitespace-nowrap">
+
+                    <span>Sign Up</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Mobile / Tablet Menu Toggle -->
+                <button id="mobile-menu-btn"
+                    aria-label="Toggle Menu"
+                    aria-controls="mobile-menu"
+                    aria-expanded="false"
+                    class="xl:hidden p-2 rounded-xl bg-white/10 border border-white/15 text-current">
+
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Mobile / Tablet Navigation -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white text-slate-900 border-b border-slate-200 px-4 pt-3 pb-5 shadow-xl max-h-[75vh] overflow-y-auto">
+
+            <div class="space-y-1">
+
+                <a href="index.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">
+                    Home
+                </a>
+
+                
+
+                <details class="group rounded-xl">
+
+                    <summary class="flex items-center justify-between cursor-pointer px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">
+                        Services
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </summary>
+
+                    <div class="pl-4 pb-2">
+                        <a href="internet-free-tv.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Internet Free TV Access</a>
+                        <a href="channel-lineup.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Channel Line-up</a>
+                        <a href="cable-only.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Cable Only</a>
+                    </div>
+
+                </details>
+
+                <a href="corporate.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">Corporate</a>
+                <a href="promos.html" class="block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">Promos</a>
+
+                <details class="group rounded-xl">
+
+                    <summary class="flex items-center justify-between cursor-pointer px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100">
+                        More
+                        <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                    </summary>
+
+                    <div class="pl-4 pb-2">
+                        <a href="support.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Support</a>
+                        <a href="faqs.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">FAQs</a>
+                        <a href="blog.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Blog</a>
+                        <a href="troubleshooting.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Troubleshooting</a>
+                        <a href="tips-and-tricks.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Tips & Tricks</a>
+                        <a href="branches.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Branches</a>
+                        <a href="testimonials.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Testimonials</a>
+                        <a href="about-us.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">About Us</a>
+                        <a href="iso-certified.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">ISO Certified</a>
+                        <a href="privacy-policy.html" class="block px-3 py-2 rounded-lg text-sm hover:bg-slate-100">Privacy Policy</a>
+                    </div>
+
+                </details>
+
+            </div>
+        </div>
+
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen bg-obsidian text-white flex items-center justify-center pt-28 pb-16 overflow-hidden">
+
+        <div class="hero-background absolute inset-0 pointer-events-none"></div>
+        <div class="hero-overlay absolute inset-0 pointer-events-none"></div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+
+            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
+                Next-Gen Fiber Built for <br>
+                <span class="bg-gradient-to-r from-white via-happyYellow to-happyOrange bg-clip-text text-transparent">
+                    Every Laguna Home.
+                </span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg lg:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed">
+                Ultra-low latency symmetrical fiber internet and 100+ crystal-clear HD cable bundles across Santa Rosa, Cabuyao, Calamba, and Biñan.
+            </p>
+
+            <!-- Coverage Checker -->
+            <div id="coverage" class="mt-10 max-w-3xl mx-auto">
+
+                <div class="p-2 sm:p-3 rounded-2xl bg-white/[0.08] backdrop-blur-2xl border border-white/25 shadow-2xl shadow-electricCyan/10 ring-1 ring-white/[0.05]">
+
+                    <form id="availability-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+
+                        <div class="sm:col-span-4 relative">
+
+                            <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-electricCyan"></i>
+                            </div>
+
+                            <select id="city-select" required
+                                class="w-full h-12 pl-10 pr-4 rounded-xl bg-white/[0.10] backdrop-blur-xl border border-white/25 text-sm text-white focus:outline-none focus:border-electricCyan focus:bg-white/[0.15] focus:ring-2 focus:ring-electricCyan/20 transition-all duration-300 appearance-none shadow-inner shadow-white/[0.03]">
+
+                                <option value="Santa Rosa City" selected class="bg-slate-900 text-white">Santa Rosa City</option>
+                                <option value="Cabuyao City" class="bg-slate-900 text-white">Cabuyao City</option>
+                                <option value="Calamba City" class="bg-slate-900 text-white">Calamba City</option>
+                                <option value="Biñan City" class="bg-slate-900 text-white">Biñan City</option>
+                                <option value="San Pedro City" class="bg-slate-900 text-white">San Pedro City</option>
+
+                            </select>
+                        </div>
+
+                        <div class="sm:col-span-5 relative">
+
+                            <div class="absolute inset-y-0 left-3.5 flex items-center pointer-events-none">
+                                <i data-lucide="home" class="w-4 h-4 text-slate-400"></i>
+                            </div>
+
+                            <input id="barangay-input"
+                                type="text"
+                                placeholder="Enter Barangay or Subdivision (e.g. Tagapo)"
+                                required
+                                class="w-full h-12 pl-10 pr-4 rounded-xl bg-white/[0.10] backdrop-blur-xl border border-white/25 text-sm text-white focus:outline-none focus:border-electricCyan focus:bg-white/[0.15] focus:ring-2 focus:ring-electricCyan/20 transition-all duration-300 appearance-none shadow-inner shadow-white/[0.03]">
+
+                        </div>
+
+                        <div class="sm:col-span-3">
+                            <button type="submit" class="w-full h-12 rounded-xl bg-gradient-to-r from-telstraCoral to-happyOrange hover:brightness-110 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-electricCyan/20 cursor-pointer">
+                                <span>Check Availability</span>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!-- Coverage Result -->
+                <div id="availability-result" class="hidden mt-4 p-4 rounded-2xl bg-emerald-950/80 border border-emerald-400/40 backdrop-blur-md text-left transition-all">
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+                        <div class="flex items-start gap-3">
+
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+                            </div>
+
+                            <div>
+
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-sm font-bold text-white" id="result-title">
+                                        Great news! Pure Fiber is active in your area
+                                    </span>
+
+                                    <span class="text-[11px] font-bold uppercase tracking-wider bg-telstraCoral text-white px-2.5 py-0.5 rounded-full">
+                                        Free Install Eligible
+                                    </span>
+                                </div>
+
+                                <p class="text-xs text-slate-300 mt-1" id="result-desc">
+                                    High-speed fiber ports are ready for 24–48 hr installation.
+                                </p>
+
+                            </div>
+                        </div>
+
+                        <a href="#services" class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-obsidian font-bold text-xs text-center transition">
+                            View Eligible Plans &darr;
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Hero Statistics -->
+            <div class="mt-16 pt-10 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+
+                <div>
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">&lt; 5 ms</div>
+                    <div class="text-xs uppercase tracking-wider text-slate-400 mt-1">Local Ping Latency</div>
+                </div>
+
+                <div>
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">Up to 1 Gbps</div>
+                    <div class="text-xs uppercase tracking-wider text-slate-400 mt-1">Symmetrical Speed</div>
+                </div>
+
+                <div>
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">100+ HD</div>
+                    <div class="text-xs uppercase tracking-wider text-slate-400 mt-1">Cable Channels</div>
+                </div>
+
+                <div>
+                    <div class="font-display font-extrabold text-2xl sm:text-3xl text-white">24/7</div>
+                    <div class="text-xs uppercase tracking-wider text-slate-400 mt-1">Local Laguna Support</div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LIFESTYLE FEATURE SECTION -->
+    <section id="lifestyle" class="lifestyle-section bg-white text-slate-900 py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 id="lifestyle-title" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-royalBlue">
+                    Elevate Your Lifestyle at Home
+                </h2>
+                <p id="lifestyle-description" class="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
+                    Open up a world of possibilities for you and your family.
+                    Learn, work, play and relax at the comfort of your home with Royal Cable.
+                </p>
+            </div>
+            <div id="lifestyle-grid" class="lifestyle-grid" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- FIBER & CABLE PLANS SECTION -->
+    <section id="services" class="bg-white text-slate-900 py-20 lg:py-28 relative border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+                <div>
+                    <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-royalBlue bg-blue-50 px-3 py-1 rounded-full">
+                        Unli Fiber & Entertainment
+                    </span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 mt-3">
+                        Choose Your Preferred Plan
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base mt-3 max-w-xl">
+                        No data caps. No speed throttling. Subscribe Now and Enjoy Unlimited Fiber Internet <strong>FREE installation</strong>
+                    </p>
+                </div>
+
+                <div class="inline-flex p-1.5 rounded-2xl bg-slate-100 border border-slate-200 self-start lg:self-end shadow-inner">
+                    <button id="btn-bundle" onclick="switchPlanType('bundle')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-royalBlue text-white shadow-md cursor-pointer">
+                        Fibermaxx Plans
+                    </button>
+                    <button id="btn-fiber" onclick="switchPlanType('fiber')"
+                        class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900 cursor-pointer">
+                        Hybrid
+                    </button>
+                </div>
+            </div>
+
+            <div id="plans-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"></div>
+
+            <p class="text-center text-xs text-slate-500 mt-10">
+                *All plans include dual-band Wi-Fi hardware and 24-month lock-in period. Free installation valid for new Laguna residential subscribers.
+            </p>
+        </div>
+    </section>
+
+<section id="promos-highlight"
+    class="relative w-full min-h-[600px] lg:min-h-[680px] overflow-hidden bg-obsidian text-white">
+
+    <!-- FULL-WIDTH BACKGROUND CAROUSEL -->
+<div id="promo-slides-track"
+    class="absolute inset-0 flex w-full h-full"
+   style="transition: transform 2500ms cubic-bezier(0.45, 0, 0.25, 1);">
+
+        <!-- PROMO 1 -->
+        <div class="promo-slide relative min-w-full h-full shrink-0">
+
+            <img src="assets/raf-2.jpg"
+                alt="Technology circuit board"
+                class="absolute inset-0 w-full h-full object-cover object-center">
+
+            <!-- SMOOTH BLUR OVERLAY -->
+            <div class="absolute inset-0 pointer-events-none">
+
+                <!-- Soft dark tint -->
+                <div class="absolute inset-0
+                    bg-gradient-to-r
+                    from-[#06152f]/100
+                    via-[#06152f]/25 
+                    to-transparent">
+                </div>
+
+                <!-- Feathered blur transition -->
+                <div class="absolute inset-y-0 left-0 w-[85%] md:w-[72 %]"
+                    style="
+                        backdrop-filter: blur(0px);
+                        -webkit-backdrop-filter: blur(0px);
+                        mask-image: linear-gradient(to right, black 0%, black 45%, transparent 100%);
+                        -webkit-mask-image: linear-gradient(to right, black 0%, black 30%, transparent 100%);
+                    ">
+                </div>
+
+            </div>
+
+            <!-- BOTTOM GRADIENT -->
+            <div class="absolute inset-x-0 bottom-0 h-40 pointer-events-none
+                bg-gradient-to-t from-[#06152f]/40 to-transparent">
+            </div>
+
+        </div>
+
+        <!-- PROMO 2 -->
+        <div class="promo-slide relative min-w-full h-full shrink-0">
+
+            <img src="assets/switch-2.jpg"
+                alt="People using technology"
+                class="absolute inset-0 w-full h-full object-cover object-center">
+
+            <!-- SMOOTH BLUR OVERLAY -->
+            <div class="absolute inset-0 pointer-events-none">
+
+                <!-- Soft dark tint -->
+        <div class="absolute inset-0
+                    bg-gradient-to-r
+                    from-[#06152f]/100
+                    via-[#06152f]/25 
+                    to-transparent">
+                </div>
+
+                <!-- Feathered blur transition -->
+                <div class="absolute inset-y-0 left-0 w-[85%] md:w-[72%]"
+                    style="
+                        backdrop-filter: blur(0px);
+                        -webkit-backdrop-filter: blur(0px);
+                        mask-image: linear-gradient(to right, black 0%, black 45%, transparent 100%);
+                        -webkit-mask-image: linear-gradient(to right, black 0%, black 45%, transparent 100%);
+                    ">
+                </div>
+
+            </div>
+
+            <!-- BOTTOM GRADIENT -->
+            <div class="absolute inset-x-0 bottom-0 h-40 pointer-events-none
+                bg-gradient-to-t from-[#06152f]/40 to-transparent">
+            </div>
+
+        </div>
+
+        <!-- PROMO 3 -->
+        <div class="promo-slide relative min-w-full h-full shrink-0">
+
+            <img src="assets/wwb.png"
+                alt="Laptop and digital workspace"
+                class="absolute inset-0 w-full h-full object-cover object-center">
+
+            <!-- SMOOTH BLUR OVERLAY -->
+            <div class="absolute inset-0 pointer-events-none">
+
+                <!-- Soft dark tint -->
+              <div class="absolute inset-0
+                    bg-gradient-to-r
+                    from-[#06152f]/100
+                    via-[#06152f]/25 
+                    to-transparent">
+                </div>
+
+                <!-- Feathered blur transition -->
+                <div class="absolute inset-y-0 left-0 w-[85%] md:w-[72%]"
+                    style="
+                        backdrop-filter: blur(0px);
+                        -webkit-backdrop-filter: blur(0px);
+                        mask-image: linear-gradient(to right, black 0%, black 45%, transparent 100%);
+                        -webkit-mask-image: linear-gradient(to right, black 0%, black 45%, transparent 100%);
+                    ">
+                </div>
+
+            </div>
+
+            <!-- BOTTOM GRADIENT -->
+            <div class="absolute inset-x-0 bottom-0 h-40 pointer-events-none
+                bg-gradient-to-t from-[#06152f]/40 to-transparent">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AMBIENT GLOW -->
+    <div class="absolute inset-0 z-[1] pointer-events-none
+        bg-[radial-gradient(circle_at_80%_30%,rgba(0,168,232,0.12),transparent_45%)]">
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
+        min-h-[600px] lg:min-h-[680px]
+        flex flex-col justify-center">
+
+        <div class="max-w-2xl py-24 lg:py-28">
+
+            <!-- SECTION LABEL -->
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em]
+                text-happyYellow bg-white/10 border border-white/20
+                backdrop-blur-md px-4 py-2 rounded-full mb-6">
+
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                Limited-Time Deals
+
+            </div>
+
+            <!-- PROMO DETAILS -->
+            <div id="promo-details-panel" aria-live="polite" class="space-y-5">
+
+                <!-- BADGE -->
+                <div>
+                    <span id="promo-badge"
+                        class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider
+                        px-3 py-1.5 rounded-full bg-happyYellow/15
+                        border border-happyYellow/30 text-happyYellow">
+
+                        <span class="w-2 h-2 rounded-full bg-happyYellow animate-pulse"></span>
+
+                        <span id="promo-badge-text">Featured Laguna Offer</span>
+
+                    </span>
+                </div>
+
+                <!-- TITLE -->
+                <h2 id="promo-title"
+                    class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl
+                    leading-[1.08] tracking-tight text-white">
+
+                    Zero Installation Fee + Instant Speed Boost!
+
+                </h2>
+
+                <!-- DESCRIPTION -->
+                <p id="promo-desc"
+                    class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-xl">
+
+                    Apply for any Fibermaxx Plan today and save on upfront installation
+                    plus fast activation across Laguna.
+
+                </p>
+
+                <!-- PERKS -->
+                <ul id="promo-perks" class="space-y-3 pt-2 text-sm sm:text-base text-white">
+
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle"
+                            class="w-5 h-5 text-happyYellow shrink-0"></i>
+                        <span>Special installation offer</span>
+                    </li>
+
+                    <li class="flex items-start gap-3">
+                        <i data-lucide="check-circle"
+                            class="w-5 h-5 text-happyYellow shrink-0"></i>
+                        <span>Fast and reliable fiber connection</span>
+                    </li>
+
+                </ul>
+
+                <!-- VALIDITY -->
+                <p id="promo-validity"
+                    class="text-xs sm:text-sm text-slate-300 font-medium pt-2">
+
+                    Laguna Areas
+
+                </p>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="flex flex-wrap items-center gap-3 mt-9">
+
+                <button type="button" id="promo-cta-btn"
+                    onclick="openSignupModal()"
+                    class="inline-flex items-center justify-center gap-2 px-7 py-4
+                    rounded-xl bg-gradient-to-r from-telstraCoral to-happyOrange
+                    hover:brightness-110 text-white font-bold text-sm sm:text-base
+                    shadow-xl shadow-orange-500/20 transition-all duration-300 cursor-pointer">
+
+                    <span id="promo-cta-label">Claim Promo Now</span>
+
+                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+
+                </button>
+
+                <a id="promo-mechanics-link" href="promos.html"
+                    class="inline-flex items-center justify-center gap-2 px-7 py-4
+                    rounded-xl bg-white/10 hover:bg-white/20 border border-white/30
+                    backdrop-blur-md text-white font-bold text-sm sm:text-base
+                    transition-all duration-300">
+
+                    <span>View Details</span>
+
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- CAROUSEL CONTROLS -->
+        <div class="absolute bottom-7 left-4 right-4 sm:left-6 sm:right-6
+            lg:left-8 lg:right-8 flex items-center justify-between gap-4">
+
+            <!-- DOTS -->
+            <div id="promo-dots"
+                class="flex items-center gap-2"
+                role="tablist"
+                aria-label="Select promo slide">
+            </div>
+
+            <!-- COUNTER AND ARROWS -->
+            <div class="flex items-center gap-3">
+
+                <span id="promo-counter"
+                    class="text-xs font-bold tracking-wider px-3 py-2 rounded-full
+                    bg-black/30 border border-white/20 backdrop-blur-md text-white">
+
+                    1 / 3
+
+                </span>
+
+                <button type="button" id="promo-prev-btn"
+                    aria-label="Previous promo banner"
+                    class="w-11 h-11 rounded-full bg-white/10 hover:bg-electricCyan
+                    hover:text-obsidian border border-white/30 backdrop-blur-md
+                    flex items-center justify-center transition-all duration-200 cursor-pointer">
+
+                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+
+                </button>
+
+                <button type="button" id="promo-next-btn"
+                    aria-label="Next promo banner"
+                    class="w-11 h-11 rounded-full bg-white/10 hover:bg-electricCyan
+                    hover:text-obsidian border border-white/30 backdrop-blur-md
+                    flex items-center justify-center transition-all duration-200 cursor-pointer">
+
+                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+ <!-- ABOUT / FAMILY-FRIENDLY INTERACTIVE SECTION -->
+    <section id="about" class="bg-white text-slate-900 py-20 lg:py-28 border-b border-slate-200 relative overflow-hidden">
+        <!-- Soft Warm & Cyan Ambient Blobs (Light & Friendly) -->
+        <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-sky-100/70 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-orange-100/70 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.2em] text-telstraCoral bg-orange-50 border border-orange-200/80 px-3.5 py-1.5 rounded-full">
+                    <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                    Made for Every Filipino Home
+                </span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] text-slate-900 mt-3 leading-tight">
+                    Sabay-Sabay na Saya, <span class="text-royalBlue">Walang Agawan sa Signal.</span>
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                    I-click ang bawat activity sa bahay para makita kung paano pinapabilis ng Royal Connect ang araw-araw ng buong pamilya.
+                </p>
+            </div>
+
+            <!-- INTERACTIVE FAMILY ACTIVITY TABS -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-10" role="tablist" aria-label="Family Home Activities">
+                <button type="button" role="tab" aria-selected="true" data-family-tab="movie"
+                    class="family-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-royalBlue text-white shadow-lg shadow-royalBlue/20 transition-all duration-300 cursor-pointer">
+                    <i data-lucide="tv" class="w-4 h-4"></i>
+                    <span>Family Movie Night</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-family-tab="gaming"
+                    class="family-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200/80 transition-all duration-300 cursor-pointer">
+                    <i data-lucide="gamepad-2" class="w-4 h-4 text-telstraCoral"></i>
+                    <span>Gaming &amp; Kids</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-family-tab="wfh"
+                    class="family-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200/80 transition-all duration-300 cursor-pointer">
+                    <i data-lucide="laptop" class="w-4 h-4 text-electricCyan"></i>
+                    <span>Work &amp; Study From Home</span>
+                </button>
+
+                <button type="button" role="tab" aria-selected="false" data-family-tab="wholehome"
+                    class="family-tab-btn inline-flex items-center gap-2 px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200/80 transition-all duration-300 cursor-pointer">
+                    <i data-lucide="wifi" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Buong Bahay Wi-Fi 6</span>
+                </button>
+            </div>
+
+            <!-- MAIN INTERACTIVE SHOWCASE CARD (WHITE & WARM) -->
+            <div class="rounded-3xl bg-white border border-slate-200/90 shadow-xl shadow-slate-200/60 overflow-hidden">
+                <div id="family-showcase-content"
+                    class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10 lg:p-12 will-change-transform"
+                    style="transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);">
+
+                    <!-- Left: Visual Family Scene + Live Connected Devices Widget -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-sky-50 via-blue-50 to-orange-50 border border-slate-200/80 aspect-[16/10] flex items-center justify-center p-6">
+                            <!--
+                                TIP: Pwede kang maglagay ng real family lifestyle photo dito per tab!
+                                Babaguhin din ng JS yung <img id="family-scene-img"> kung may image files ka.
+                            -->
+                            <img id="family-scene-img"
+                                src="assets/family-movie.jpg"
+                                alt="Filipino family enjoying Royal Connect at home"
+                                class="w-full h-full object-cover rounded-xl hidden"
+                                onload="this.classList.remove('hidden'); document.getElementById('family-scene-fallback').classList.add('hidden');"
+                                onerror="this.classList.add('hidden'); document.getElementById('family-scene-fallback').classList.remove('hidden');"
+                            />
+
+                            <!-- Friendly Illustrated Card Fallback -->
+                            <div id="family-scene-fallback" class="text-center max-w-sm mx-auto space-y-3">
+                                <div id="family-scene-icon-wrap" class="w-16 h-16 rounded-2xl bg-white shadow-md border border-slate-100 text-telstraCoral flex items-center justify-center mx-auto">
+                                    <i id="family-scene-icon" data-lucide="tv" class="w-8 h-8"></i>
+                                </div>
+                                <div id="family-scene-tag" class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-royalBlue shadow-2xs">
+                                    Living Room • 4K Ultra HD + Cable
+                                </div>
+                                <p id="family-scene-caption" class="text-sm font-semibold text-slate-700">
+                                    “Walang buffering kahit naka-4K movie sa sala at nagvi-video call si Ate sa kwarto!”
+                                </p>
+                            </div>
+
+                            <!-- Floating Live Status Pill -->
+                            <div class="absolute top-3.5 left-3.5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-sm">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span id="family-live-badge" class="text-xs font-bold text-slate-800">4K Streaming Ready</span>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Household Bandwidth Meter -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-2">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="smartphone" class="w-3.5 h-3.5 text-royalBlue"></i>
+                                    <span id="family-devices-label">8 Sabay-Sabay na Devices sa Bahay</span>
+                                </span>
+                                <span id="family-speed-status" class="text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+                                    100% Smooth • 3 ms Ping
+                                </span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+                                <div id="family-meter-bar"
+                                    class="h-full rounded-full bg-gradient-to-r from-royalBlue via-electricCyan to-emerald-400 transition-all duration-500"
+                                    style="width: 92%;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Friendly Benefits & CTA -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <span id="family-kicker" class="inline-flex items-center gap-1.5 text-xs font-bold text-telstraCoral bg-orange-50 border border-orange-200/70 px-3 py-1 rounded-full">
+                            100+ HD &amp; Digital Cable Channels
+                        </span>
+
+                        <h3 id="family-title" class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 leading-tight">
+                            Sinehan Vibes sa Sala Every Weekend
+                        </h3>
+
+                        <p id="family-desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            Mula HBO movies, live NBA games, hanggang cartoons ng mga bata—diretso sa fiber line kaya malinaw kahit umuulan at walang kailangan na satellite dish.
+                        </p>
+
+                        <!-- Interactive Pills / Highlights -->
+                        <div id="family-pills" class="flex flex-wrap gap-2">
+                            <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl">HBO &amp; Blockbusters</span>
+                            <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl">NBA &amp; Sports HD</span>
+                            <span class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1.5 rounded-xl">Kids &amp; Anime</span>
+                            <span class="text-xs font-semibold bg-blue-50 text-royalBlue px-3 py-1.5 rounded-xl">Weather-Proof Fiber TV</span>
+                        </div>
+
+                        <div class="pt-3 flex flex-wrap items-center gap-3">
+                            <a id="family-primary-cta" href="#services"
+                                class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-royalBlue hover:bg-slate-900 text-white font-bold text-sm shadow-md transition">
+                                <span id="family-primary-cta-text">Tingnan ang Fibermaxx Plans</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+
+                            <a id="family-secondary-cta" href="channel-lineup.html"
+                                class="inline-flex items-center gap-1.5 px-4 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 text-slate-800 font-bold text-sm transition">
+                                <span id="family-secondary-cta-text">Explore Channel Line-up</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BOTTOM 3 FRIENDLY FAMILY ASSURANCE CARDS (WHITE & COMPACT) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+
+                <div class="p-6 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:shadow-lg transition-all flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-100/80 text-royalBlue flex items-center justify-center shrink-0">
+                        <i data-lucide="headset" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-base text-slate-900">24/7 Local Laguna Care</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            May sariling local field teams sa Laguna na handang tumulong anumang oras.
+                        </p>
+                        <a href="branches.html" class="inline-flex items-center gap-1 text-xs font-bold text-royalBlue hover:text-telstraCoral mt-2.5">
+                            <span>Find Nearest Branch</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:shadow-lg transition-all flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-sky-100/80 text-electricCyan flex items-center justify-center shrink-0">
+                        <i data-lucide="router" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-base text-slate-900">Free Dual-Band Wi-Fi Modem</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Malakas ang sagap mula sala hanggang second floor para sa 30+ smart gadgets.
+                        </p>
+                        <span class="inline-block text-xs font-bold text-slate-500 mt-2.5">
+                            2.4 GHz + 5 GHz Ready
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-6 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:shadow-lg transition-all flex items-start gap-4">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-base text-slate-900">ISO-Certified Fiber Network</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            Mahigit 30 taon nang pinagkakatiwalaan ng mga pamilya at negosyo sa probinsya.
+                        </p>
+                        <a href="iso-certified.html" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-royalBlue mt-2.5">
+                            <span>View ISO Certification</span>
+                            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <!-- FOOTER -->
+    <footer class="bg-obsidian text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+                <div class="lg:col-span-2">
+                    <a href="index.html" class="inline-flex items-center">
+                        <img src="assets/Royal Connect logo-03 white.png" alt="Royal Connect" class="h-11 w-auto object-contain">
+                    </a>
+                    <p class="text-sm text-slate-400 mt-4 max-w-sm leading-relaxed">
+                        Konektodo Tayo! Pure fiber internet and crystal-clear digital cable television engineered for modern homes and businesses across Luzon and Mindanao.
+                    </p>
+                    <div class="flex items-center gap-3 mt-6">
+                        <a href="support.html" class="inline-flex items-center gap-2 text-xs font-bold bg-white/10 hover:bg-electricCyan text-white px-4 py-2.5 rounded-xl transition">
+                            <i data-lucide="headset" class="w-4 h-4"></i>
+                            24/7 Customer Care
+                        </a>
+                        <a href="iso-certified.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-400/20 px-3 py-2.5 rounded-xl">
+                            <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            ISO Certified
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Apply Now</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="application.html" class="hover:text-electricCyan transition">Online Application</a></li>
+                        <li><a href="corporate.html" class="hover:text-electricCyan transition">Corporate & SME</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Services</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="internet-free-tv.html" class="hover:text-electricCyan transition">Internet Free TV Access</a></li>
+                        <li><a href="channel-lineup.html" class="hover:text-electricCyan transition">Channel Line-up</a></li>
+                        <li><a href="cable-only.html" class="hover:text-electricCyan transition">Cable Only</a></li>
+                        <li><a href="promos.html" class="hover:text-electricCyan transition">Latest Promos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="about-us.html" class="hover:text-electricCyan transition">About Us</a></li>
+                        <li><a href="branches.html" class="hover:text-electricCyan transition">Branches</a></li>
+                        <li><a href="faqs.html" class="hover:text-electricCyan transition">FAQs</a></li>
+                        <li><a href="troubleshooting.html" class="hover:text-electricCyan transition">Troubleshooting</a></li>
+                        <li><a href="privacy-policy.html" class="hover:text-electricCyan transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Royal Connect · Royal Cablevision Corporation. All rights reserved.</p>
+                <div class="flex items-center gap-5">
+                    <a href="blog.html" class="hover:text-slate-300">Blog</a>
+                    <a href="tips-and-tricks.html" class="hover:text-slate-300">Tips & Tricks</a>
+                    <a href="testimonials.html" class="hover:text-slate-300">Testimonials</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SIGN UP MODAL -->
+    <div id="signup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md rounded-3xl bg-white text-slate-900 p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button type="button" onclick="closeSignupModal()" aria-label="Close modal"
+                class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-royalBlue bg-blue-50 px-3 py-1 rounded-full">Subscriber Portal</span>
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-3">Create Your Account</h3>
+            <p class="text-xs text-slate-500 mt-1">Manage your Royal Connect billing, speed upgrades, and support tickets.</p>
+
+            <form id="signup-form" class="mt-5 space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+                    <input type="text" required placeholder="Juan Dela Cruz" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Email Address</label>
+                    <input type="email" required placeholder="juan@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Password</label>
+                    <div class="relative">
+                        <input id="signup-password" type="password" required placeholder="Minimum 8 characters" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                        <button type="button" onclick="togglePassword('signup-password', this)" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Confirm Password</label>
+                    <div class="relative">
+                        <input id="signup-confirm-password" type="password" required placeholder="Re-enter password" class="w-full px-4 py-2.5 pr-10 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royalBlue">
+                        <button type="button" onclick="togglePassword('signup-confirm-password', this)" class="absolute inset-y-0 right-3 flex items-center text-slate-400 hover:text-slate-700 cursor-pointer">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="signup-feedback" class="hidden"></div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-royalBlue hover:bg-obsidian text-white font-bold text-sm transition cursor-pointer">
+                    Create Account
+                </button>
+
+                <button type="button" onclick="continueWithGoogle()" class="w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs transition cursor-pointer">
+                    Continue with Google
+                </button>
+
+                <p class="text-center text-xs text-slate-500 pt-1">
+                    Already have an account? <button type="button" onclick="showLoginNotice()" class="font-bold text-royalBlue hover:underline cursor-pointer">Log in</button>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    
+    <!-- APPLICATION MODAL -->
+    
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+
